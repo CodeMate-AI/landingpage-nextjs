@@ -11,7 +11,7 @@ const LINKS = [
   { label: "Website", href: "https://codemate.ai" },
   { label: "Download", href: "https://codemate.ai/download" },
 ];
-const GET_STARTED = "https://app.codemate.ai/download";
+const GET_STARTED = "https://app.codemate.ai";
 
 // Same container and columns as the page below, so the search lines up with the content column
 export function DocsHeader() {
