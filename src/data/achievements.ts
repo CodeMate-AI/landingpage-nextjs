@@ -13,6 +13,26 @@ export const ACHIEVEMENTS_DATA = {
   subtitle:
     'We are recognized by some of the most recognised tech and content platforms, organisations, and industry experts around the globe.',
   items: [
+  // Newest achievements first: the page shows items in this order
+  {
+    "title": "SF Enterprise Innovation & AI Leaders Dinner - San Francisco",
+    "alt": "CodeMate AI at the SF Enterprise Innovation and AI Leaders Dinner",
+    "image": "/achievements/sf-ai-leaders-dinner-2026.jpg",
+    "link": "https://www.linkedin.com/posts/sf-enterprise-innovation-ai-leaders-dinner-ugcPost-7530984880386490368--nb0/"
+  },
+  {
+    "title": "CodeMate AI Meets Suzuki Motor Leadership in Hamamatsu, Japan",
+    "alt": "CodeMate AI with T. Suzuki and the delegation at Suzuki Motor Corporation headquarters",
+    "image": "/achievements/suzuki-hamamatsu-japan-2026.jpg",
+    "link": "https://www.linkedin.com/posts/global-leadership-and-collaboration-ugcPost-7528066114237673473-P0dD/"
+  },
+  {
+    "title": "Showcased CodeMate AI to HP's Global Leadership in Bengaluru",
+    "alt": "CodeMate AI with HP global leadership at the HP Bengaluru office",
+    "image": "/achievements/hp-global-leadership-bengaluru-2026.jpg",
+    "link": "https://www.linkedin.com/posts/codemateai_codemate-hp-ai-activity-7526164064041914368-l_Sd/",
+    "imagePosition": "top"
+  },
   {
     "title": "Computex 2026 - CodeMate AI Goes Live on Snapdragon X at Qualcomm Booth",
     "alt": "CodeMate AI at Computex 2026",
