@@ -565,7 +565,6 @@ export interface EnterpriseArchitectureSectionData {
   titlePrefixPart2: string;
   titleAccent: string;
   titleHighlight: string;
-  backgroundImage: string;
   groups: EnterpriseArchitectureGroup[];
 }
 
@@ -575,7 +574,6 @@ export const ENTERPRISE_ARCHITECTURE_DATA: EnterpriseArchitectureSectionData = {
   titlePrefixPart2: 'Next-Gen Apps :',
   titleAccent: 'CodeMate AI Accelerates',
   titleHighlight: 'Your Enterprise Journey.',
-  backgroundImage: '/enterprise-architecture/enterprise-architecture-bg.png',
   groups: [
     {
       id: 'group-orchestration',

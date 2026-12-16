@@ -11,18 +11,6 @@ export default function EnterpriseArchitectureSection() {
       className="relative w-full bg-[#000000] text-white flex flex-col items-center box-border overflow-hidden pt-10 sm:pt-14 lg:pt-20 2xl:pt-[140px] pb-10 sm:pb-14 lg:pb-20 2xl:pb-[140px] px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-[90px] gap-8 sm:gap-10 lg:gap-[48px] 2xl:gap-[60px] isolate"
     >
       {/* ========================================================================= */}
-      {/* Background: Half Glowing Portal Orb Dome (Desktop only, hidden on mobile/iPad) */}
-      {/* ========================================================================= */}
-      <div className="hidden xl:flex absolute inset-x-0 top-0 justify-center items-start pointer-events-none z-0 overflow-hidden select-none">
-        <img
-          src={ENTERPRISE_ARCHITECTURE_DATA.backgroundImage}
-          alt=""
-          aria-hidden="true"
-          className="w-full max-w-[1700px] h-auto object-contain object-top opacity-90 mix-blend-screen translate-y-[105px] pointer-events-none select-none"
-        />
-      </div>
-
-      {/* ========================================================================= */}
       {/* Headline: From Legacy Systems to Next-Gen Apps                            */}
       {/* ========================================================================= */}
       <motion.div
