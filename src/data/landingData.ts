@@ -716,7 +716,7 @@ export interface DevBoxSpec {
 export const DEVBOX_DATA: DevBoxSectionData = {
   // Opening beat, shown over the closed box before the film starts
   introLabel: 'CodeMate Dev Box',
-  introTitlePrefix: 'One box. A whole ', // Only the noun phrase is highlighted, so the plain part runs through "A whole"
+  introTitlePrefix: 'One box. A complete ', // Only the noun phrase is highlighted, so the plain part runs through "A complete"
   introTitleHighlight: 'AI Co-Worker.',
   // Closing beat, above the ZGX Nano specs
   titlePrefix: 'Sovereign AI. ',

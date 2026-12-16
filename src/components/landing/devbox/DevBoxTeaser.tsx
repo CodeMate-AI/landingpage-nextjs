@@ -41,7 +41,7 @@ export default function DevBoxTeaser() {
           </span>
           <h2
             id="devbox-teaser-title"
-            className="mt-3 lg:text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-[44px] lg:leading-[1.1] xl:text-[48px] 2xl:text-[56px]" // Sized to the half-width column so it sets as two lines, "One box. A whole" over "AI Co-Worker."
+            className="mt-3 lg:text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-[min(3.2vw,56px)] lg:leading-[1.1]" // From lg the size tracks the viewport (capped at 56px) because the half-width column does, so "One box. A complete" always fits on one line over "AI Co-Worker."
             style={MONTSERRAT}
           >
             {/* Same headline as the film's opening view, so the click lands where the teaser left off */}
