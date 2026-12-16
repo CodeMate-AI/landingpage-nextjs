@@ -604,7 +604,8 @@ export const ENTERPRISE_ARCHITECTURE_DATA: EnterpriseArchitectureSectionData = {
     },
     {
       id: 'group-toolbox',
-      category: 'One Toolbox. Your Entire SDLC.',
+      // Distinct from the Toolbox headline above so the page does not repeat it
+      category: 'AI Across the SDLC',
       columns: 5,
       items: [
         {
