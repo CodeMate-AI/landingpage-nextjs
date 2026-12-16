@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import VideoEmbed from '@/components/video';
 import { WATCH_ACTION_DATA } from '@/data/landingData';
 
@@ -12,24 +12,6 @@ export default function WatchActionSection() {
   const isInView = useInView(videoWrapperRef, {
     margin: '150px 0px 150px 0px',
   });
-
-  // Track scroll progress of the video element itself from viewport entry to center
-  const { scrollYProgress } = useScroll({
-    target: videoWrapperRef,
-    offset: ['start end', 'center center'],
-  });
-
-  // Physics-based spring for organic and smooth expansion across any scroll speed
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 85,
-    damping: 24,
-    restDelta: 0.001,
-  });
-
-  // Smooth expansion: starts as a compact small box (0.65) and expands to full size (1.0)
-  const scale = useTransform(smoothProgress, [0, 1], [0.65, 1]);
-  // Ambient cyan-blue glow dynamically blooms with container expansion
-  const glowOpacity = useTransform(smoothProgress, [0, 1], [0.15, 0.65]);
 
   return (
     <section
@@ -59,24 +41,18 @@ export default function WatchActionSection() {
       </motion.h2>
 
       {/* ========================================================================= */}
-      {/* Scroll-Driven Expanding Video Container                                   */}
+      {/* Static Video Container                                                    */}
       {/* ========================================================================= */}
       <div ref={videoWrapperRef} className="relative w-full flex items-center justify-center my-1 sm:my-2 2xl:my-0">
-        {/* Subtle ambient cyan/blue back-glow expanding organically with the box */}
-        <motion.div
-          style={{ opacity: glowOpacity }}
-          className="absolute -inset-4 sm:-inset-10 bg-[radial-gradient(ellipse_at_center,rgba(0,191,255,0.22),rgba(30,144,255,0.06),transparent_70%)] blur-2xl pointer-events-none transform-gpu will-change-[opacity]"
-        />
+        {/* Static cyan/blue back-glow at full strength; nothing here animates on scroll, so scrolling past stays smooth */}
+        <div className="absolute -inset-4 sm:-inset-10 bg-[radial-gradient(ellipse_at_center,rgba(0,191,255,0.22),rgba(30,144,255,0.06),transparent_70%)] opacity-65 pointer-events-none" />
 
-        {/* Video Player Card */}
-        <motion.div
-          style={{ scale }}
-          className="relative w-full max-w-[880px] lg:max-w-[960px] aspect-video rounded-2xl overflow-hidden border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.85)] bg-zinc-950 will-change-transform transform-gpu z-10"
-        >
+        {/* Video player card at its full size from the start */}
+        <div className="relative w-full max-w-[880px] lg:max-w-[960px] aspect-video rounded-2xl overflow-hidden border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.85)] bg-zinc-950 z-10">
           <div className="absolute inset-0 w-full h-full pointer-events-none">
             <VideoEmbed shouldPlay={isInView} />
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* ========================================================================= */}

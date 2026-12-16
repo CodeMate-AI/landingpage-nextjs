@@ -59,7 +59,7 @@ export default function VideoEmbed({
     }
   }, [shouldPlay]);
 
-  // Hold back the YouTube player's scripts until the section is one screen away
+  // Hold back the YouTube player's scripts until the section is a few screens away, so the heavy iframe load finishes before the user scrolls into it
   useEffect(() => {
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
@@ -71,7 +71,7 @@ export default function VideoEmbed({
           observer.disconnect();
         }
       },
-      { rootMargin: '250px 0px' }
+      { rootMargin: '1500px 0px' }
     );
     observer.observe(wrapper);
     return () => observer.disconnect();
