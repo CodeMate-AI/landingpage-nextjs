@@ -1,8 +1,26 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ENTERPRISE_ARCHITECTURE_DATA } from '@/data/landingData';
+import EnterpriseDiagram from './EnterpriseDiagrams';
+
+// The SDLC group is drawn as a left-to-right pipeline; the other groups are diagram cards
+const PIPELINE_GROUP_ID = 'group-toolbox';
+
+// Official product logos; scale and height match the Toolbox section so each mark has the same visual weight
+const ITEM_LOGOS: Record<string, { src: string; scale?: string; height?: number }> = {
+  'codemate-work': { src: '/logos/brand/codemate-work-logo.png', height: 21 },
+  'codemate-build': { src: '/logos/brand/codemate-build-logo.png', scale: 'scale-[2.1]' },
+  'codemate-cora': { src: '/logos/brand/codemate-cora-logo.png', scale: 'scale-[1.15]' },
+  'cora-cli': { src: '/logos/brand/codemate-cora-logo.png', scale: 'scale-[1.15]' },
+  'pr-review-agent': { src: '/logos/brand/codemate-pr-review-logo.svg', scale: 'scale-[0.75]' },
+};
+
+// Category title shared by every group so the three groups read as one system
+const GROUP_TITLE_CLASS =
+  'font-(family-name:--font-inter) text-white font-medium text-xl sm:text-2xl lg:text-[22px] 2xl:text-[26px] leading-snug tracking-tight';
 
 export default function EnterpriseArchitectureSection() {
   return (
@@ -20,15 +38,14 @@ export default function EnterpriseArchitectureSection() {
         transition={{ duration: 0.55 }}
         className="z-10 w-full max-w-[1740px] flex flex-col items-start lg:items-center text-left lg:text-center"
       >
-        <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-[54px] lg:leading-[76px] font-medium text-white tracking-tight text-left lg:text-center max-w-[1362px]">
-          <span className="block lg:inline">{ENTERPRISE_ARCHITECTURE_DATA.titlePrefixPart1}</span>{' '}
-          <span className="block lg:inline">{ENTERPRISE_ARCHITECTURE_DATA.titlePrefixPart2}</span>
-          <br className="hidden lg:inline" />
-          <span className="mt-1 lg:mt-0 block lg:inline-block">
-            <span className="block lg:inline">
-              <span translate="no">CodeMate AI</span> Accelerates
-            </span>{' '}
-            <span className="bg-linear-to-b from-[#00BFFF] to-[#1E90FF] bg-clip-text text-transparent font-semibold block lg:inline">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] lg:leading-[68px] font-medium text-white tracking-tight text-balance text-left lg:text-center max-w-[1362px]">
+          <span className="block">{ENTERPRISE_ARCHITECTURE_DATA.titlePrefix}</span>
+          <span className="block">
+            {ENTERPRISE_ARCHITECTURE_DATA.titleAccent}{' '}
+            <span
+              translate="no"
+              className="bg-linear-to-b from-[#00BFFF] to-[#1E90FF] bg-clip-text text-transparent font-semibold"
+            >
               {ENTERPRISE_ARCHITECTURE_DATA.titleHighlight}
             </span>
           </span>
@@ -36,21 +53,13 @@ export default function EnterpriseArchitectureSection() {
       </motion.div>
 
       {/* ========================================================================= */}
-      {/* Architecture Glassmorphism Rows                                           */}
+      {/* Groups: ledger rows, with the SDLC group drawn as a pipeline              */}
       {/* ========================================================================= */}
-      <div className="w-full max-w-[1740px] flex flex-col gap-6 sm:gap-7 lg:gap-[24px] z-10">
+      <div className="w-full max-w-[1740px] z-10">
         {ENTERPRISE_ARCHITECTURE_DATA.groups.map((group, groupIdx) => {
-          const gridColsClass =
-            group.columns === 3
-              ? 'sm:grid-cols-3'
-              : 'sm:grid-cols-2';
-
-          const blurClass =
-            group.columns === 5
-              ? 'lg:backdrop-blur-[10.5px]'
-              : group.columns === 3
-              ? 'lg:backdrop-blur-[17px]'
-              : 'lg:backdrop-blur-md';
+          const isPipeline = group.id === PIPELINE_GROUP_ID;
+          // Diagram columns: four capabilities fit two per row on tablet, three deployment options one row from sm
+          const columnsClass = group.columns === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4';
 
           return (
             <motion.div
@@ -59,36 +68,78 @@ export default function EnterpriseArchitectureSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.1 * groupIdx }}
-              className="w-full flex flex-col items-start gap-2.5 sm:gap-3 lg:gap-[16px]"
+              className="w-full flex flex-col gap-6 sm:gap-8 py-6 sm:py-8 lg:py-10"
             >
-              {/* Category Header */}
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00BFFF] shadow-[0_0_8px_rgba(0,191,255,0.8)]" />
-                <h3 className="font-(family-name:--font-inter) text-white/80 font-medium text-sm sm:text-base lg:text-[18px] lg:leading-[18px] tracking-normal">
-                  {group.category}
-                </h3>
-              </div>
+              <h3 className={GROUP_TITLE_CLASS}>{group.category}</h3>
 
-              {/* Glassmorphic Container (Cards on mobile/tablet, row on desktop) */}
-              <div
-                className={`w-full grid grid-cols-1 ${gridColsClass} lg:flex lg:flex-row gap-2.5 sm:gap-3 lg:gap-0 lg:border-[0.5px] lg:border-white/20 lg:rounded-[4px] lg:overflow-hidden lg:bg-[rgba(20,20,22,0.4)] lg:shadow-[0_4px_30px_rgba(0,0,0,0.5)] ${blurClass}`}
-              >
-                {group.items.map((item) => (
-                  <div
-                    key={item.id}
-                    className={`flex flex-col justify-start items-start p-4 sm:p-4.5 lg:px-3.5 xl:px-4 2xl:px-5 lg:pt-3.5 xl:pt-4 2xl:pt-4.5 lg:pb-3 min-h-[82px] sm:min-h-[92px] lg:h-[135px] xl:h-[145px] gap-1.5 sm:gap-2 rounded-xl lg:rounded-none border border-white/10 lg:border-0 lg:border-r lg:border-white/20 lg:last:border-r-0 bg-[rgba(20,20,22,0.55)] lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none shadow-[0_4px_20px_rgba(0,0,0,0.35)] lg:shadow-none transition-all duration-300 hover:border-cyan-500/30 lg:hover:border-r-white/20 hover:bg-white/6 group flex-1 lg:flex-auto min-w-0 ${
-                      group.columns === 5 ? 'last:sm:col-span-2 last:lg:col-span-1' : ''
-                    }`}
-                  >
-                    <h4 className="text-white font-semibold text-base sm:text-lg lg:text-[15px] xl:text-[17px] 2xl:text-[19px] lg:leading-[22px] xl:leading-[24px] 2xl:leading-[26px] tracking-tight group-hover:text-white transition-colors lg:whitespace-nowrap">
-                      {item.title}
-                    </h4>
-                    <p className="text-white/70 font-normal text-xs sm:text-sm lg:text-[11px] xl:text-[11.5px] 2xl:text-[13px] leading-relaxed lg:leading-[16px] xl:leading-[18px] 2xl:leading-[20px] tracking-tight lg:whitespace-nowrap group-hover:text-white/85 transition-colors">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              {isPipeline ? (
+                // Vertical timeline on mobile and tablet, horizontal pipeline from lg
+                <ol className="relative flex flex-col gap-2 lg:grid lg:grid-cols-5 lg:gap-0 list-none p-0 m-0">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[27px] top-[27px] bottom-[27px] w-px bg-white/18 lg:hidden"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[10%] right-[10%] top-[27px] h-px bg-white/18 hidden lg:block"
+                  />
+                  {group.items.map((item) => {
+                    const logo = ITEM_LOGOS[item.id];
+                    return (
+                      <li
+                        key={item.id}
+                        className="group relative flex items-start gap-4 py-2 lg:py-0 lg:px-3 lg:flex-col lg:items-center lg:text-center min-w-0"
+                      >
+                        {/* Solid node sits over the connector line; it lifts 2px on hover */}
+                        <span className="relative z-10 grid size-[54px] shrink-0 place-items-center rounded-full border border-white/20 bg-[#0b0b0d] transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-y-0">
+                          {logo && (
+                            <Image
+                              src={logo.src}
+                              alt=""
+                              width={28}
+                              height={logo.height ?? 28}
+                              quality={95}
+                              sizes="56px"
+                              // Fixed box keeps the logo inside the circle; the scale only enlarges its transparent padding
+                              className={`object-contain ${logo.height ? 'h-[21px] w-7' : 'size-7'} ${logo.scale ?? ''}`}
+                            />
+                          )}
+                        </span>
+                        <div className="flex flex-col gap-1.5 min-w-0 pt-1 lg:pt-0 lg:max-w-[190px]">
+                          <h4 className="text-white font-semibold text-base sm:text-lg lg:text-[16px] xl:text-[17px] 2xl:text-[19px] leading-snug tracking-tight">
+                            {item.title}
+                          </h4>
+                          <p className="text-white/55 text-sm 2xl:text-[15px] leading-relaxed">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <ul className={`grid grid-cols-1 ${columnsClass} gap-3 sm:gap-4 lg:gap-5 list-none p-0 m-0`}>
+                  {group.items.map((item) => (
+                    <li
+                      key={item.id}
+                      className="group flex flex-col gap-5 min-w-0 p-5 2xl:p-6 rounded-xl border border-white/10 bg-white/[0.02] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-white/20"
+                    >
+                      {/* Diagram pictures the capability; fixed height keeps every title on one line across a row */}
+                      <div className="h-[84px] sm:h-[92px] 2xl:h-[104px]">
+                        <EnterpriseDiagram id={item.id} />
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        <h4 className="text-white font-semibold text-base sm:text-lg lg:text-[17px] 2xl:text-[19px] leading-snug tracking-tight">
+                          {item.title}
+                        </h4>
+                        <p className="text-white/55 text-sm 2xl:text-[15px] leading-relaxed">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </motion.div>
           );
         })}
