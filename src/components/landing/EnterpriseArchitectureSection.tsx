@@ -83,12 +83,18 @@ export default function EnterpriseArchitectureSection() {
                   <span
                     aria-hidden="true"
                     className="absolute left-[27px] top-[27px] bottom-[27px] w-px bg-white/18 lg:hidden"
-                  />
+                  >
+                    {/* Pulse runs down the timeline, first stage to last */}
+                    <span className="sdlc-pulse-y" />
+                  </span>
                   <span
                     aria-hidden="true"
                     className="absolute left-[10%] right-[10%] top-[27px] h-px bg-white/18 hidden lg:block"
-                  />
-                  {group.items.map((item) => {
+                  >
+                    {/* Pulse runs left to right along the pipeline, first stage to last */}
+                    <span className="sdlc-pulse-x" />
+                  </span>
+                  {group.items.map((item, step) => {
                     const logo = ITEM_LOGOS[item.id];
                     return (
                       <li
@@ -97,6 +103,8 @@ export default function EnterpriseArchitectureSection() {
                       >
                         {/* Solid node sits over the connector line; it lifts 2px on hover */}
                         <span className="relative z-10 grid size-[54px] shrink-0 place-items-center rounded-full border border-white/20 bg-[#0b0b0d] transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-y-0">
+                          {/* Ring flashes when the pulse reaches this stage; --step sets when */}
+                          <span aria-hidden="true" className="sdlc-ring" style={{ '--step': step } as React.CSSProperties} />
                           {logo && (
                             <Image
                               src={logo.src}
