@@ -28,6 +28,11 @@ const FIGURES = {
   prshield: () => import('./figures/prshield'),
   prsuggest: () => import('./figures/prsuggest'),
   prdocs: () => import('./figures/prdocs'),
+  // Enterprise-Ready AI Orchestration cards on the landing page
+  orchestrate: () => import('./figures/orchestrate'),
+  approve: () => import('./figures/approve'),
+  integrate: () => import('./figures/integrate'),
+  context: () => import('./figures/context'),
 } as const;
 
 export type HairlineFigureName = keyof typeof FIGURES;

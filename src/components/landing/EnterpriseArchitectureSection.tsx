@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ENTERPRISE_ARCHITECTURE_DATA } from '@/data/landingData';
-import EnterpriseDiagram from './EnterpriseDiagrams';
+import EnterpriseDiagram, { isHairlineDiagram } from './EnterpriseDiagrams';
 
 // The SDLC group is drawn as a left-to-right pipeline; the other groups are diagram cards
 const PIPELINE_GROUP_ID = 'group-toolbox';
@@ -124,8 +124,8 @@ export default function EnterpriseArchitectureSection() {
                       key={item.id}
                       className="group flex flex-col gap-5 min-w-0 p-5 2xl:p-6 rounded-xl border border-white/10 bg-white/[0.02] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-white/20"
                     >
-                      {/* Diagram pictures the capability; fixed height keeps every title on one line across a row */}
-                      <div className="h-[84px] sm:h-[92px] 2xl:h-[104px]">
+                      {/* Diagram pictures the capability; one slot size per row keeps every title on one line across it, and Hairline figures get a 5:4 slot to match their 400x320 stage */}
+                      <div className={isHairlineDiagram(item.id) ? 'aspect-[5/4] w-full' : 'h-[84px] sm:h-[92px] 2xl:h-[104px]'}>
                         <EnterpriseDiagram id={item.id} />
                       </div>
                       <div className="flex flex-col gap-1.5">
