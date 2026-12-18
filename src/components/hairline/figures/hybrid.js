@@ -30,7 +30,8 @@ function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let arc = value;
 
-  const C = Cam(45, 0.5, 2.45);
+  // Zoom set so this figure fills its card about as much as the other enterprise figures do
+  const C = Cam(45, 0.5, 2.4);
   fit(C, [[AX - W - 14, -D - 10, 0], [AX - W - 14, D + OUT + 8, 0], [BX + W + 8, -D - 6, CZ + H + 3], [BX + 37, 30, CZ - 5], [AX + W + 14, D + OUT + 8, 0]], 200, 166);
   const P = proj(C), front = facing(C);
 

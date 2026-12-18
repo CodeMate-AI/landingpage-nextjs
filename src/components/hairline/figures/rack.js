@@ -26,7 +26,8 @@ function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let reach = value;
 
-  const C = Cam(45, 0.5, 2.25);
+  // Zoom set so this figure fills its card about as much as the other enterprise figures do
+  const C = Cam(45, 0.5, 2.48);
   fit(C, [[-W - 16, -D - 14, 0], [W + 16, D + OMAX + 10, 0], [-W - 16, D + OMAX + 10, 0], [W + 16, -D - 14, 0], [-W, -D, H + 3]], 200, 166);
   const P = proj(C), front = facing(C);
 

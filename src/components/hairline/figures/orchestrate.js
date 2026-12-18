@@ -33,7 +33,8 @@ function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let lift = value;
 
-  const C = Cam(45, 0.5, 2.9);
+  // Zoom set so this figure fills its card about as much as the other enterprise figures do
+  const C = Cam(45, 0.5, 2.99);
   fit(C, DIRS.flatMap(([dx, dy]) => [[dx * (D + AR), dy * (D + AR), 0], [dx * D, dy * D, AH + LMAX]]), 200, 166);
   const P = proj(C), front = facing(C);
   const agents = DIRS.map(([dx, dy], k) => ({

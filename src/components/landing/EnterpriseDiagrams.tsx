@@ -12,13 +12,16 @@ const HAIRLINE_FIGURES: Record<string, HairlineFigureName> = {
   cloud: 'cloud',
 };
 
-// Hairline palette for the dark cards: plates take the card's own fill so they hide what is behind them
+// Solid fill of the enterprise cards, shared with the figures' plates so a plate never shows as a patch on its card
+export const ENTERPRISE_CARD_FILL = '#121214';
+
+// Hairline palette in the landing page's neutral greys: plates take the card's solid fill so they hide what is behind them, and the lit part is plain white
 const HAIRLINE_PALETTE = {
-  '--hairline-plate': '#050505',
-  '--hairline-hi': '#F4F6FA',
-  '--hairline-edge': '#8B8F99',
-  '--hairline-mid': '#50525A',
-  '--hairline-lo': '#34363D',
+  '--hairline-plate': ENTERPRISE_CARD_FILL,
+  '--hairline-hi': '#FFFFFF',
+  '--hairline-edge': '#9A9CA3',
+  '--hairline-mid': '#55575E',
+  '--hairline-lo': '#36383E',
   '--hairline-stroke': '1',
 } as React.CSSProperties;
 

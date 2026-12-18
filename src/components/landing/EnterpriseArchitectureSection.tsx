@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { ENTERPRISE_ARCHITECTURE_DATA } from '@/data/landingData';
 // Shared section padding keeps the gap between home page sections uniform
 import { SECTION_PY } from '@/lib/section-spacing';
-import EnterpriseDiagram from './EnterpriseDiagrams';
+import EnterpriseDiagram, { ENTERPRISE_CARD_FILL } from './EnterpriseDiagrams';
 
 // The SDLC group is drawn as a left-to-right pipeline; the other groups are diagram cards
 const PIPELINE_GROUP_ID = 'group-toolbox';
@@ -133,9 +133,11 @@ export default function EnterpriseArchitectureSection() {
               ) : (
                 <ul className={`grid grid-cols-1 ${columnsClass} gap-3 sm:gap-4 lg:gap-5 list-none p-0 m-0`}>
                   {group.items.map((item) => (
+                    // Same surface, radius and border as the Toolbox cards; the cards stay still on hover so only the figure answers the pointer
                     <li
                       key={item.id}
-                      className="group flex flex-col gap-5 min-w-0 p-5 2xl:p-6 rounded-xl border border-white/10 bg-white/[0.02] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-white/20"
+                      className="flex flex-col gap-5 min-w-0 p-5 2xl:p-6 rounded-[8px] border border-white/5"
+                      style={{ backgroundColor: ENTERPRISE_CARD_FILL }}
                     >
                       {/* Hairline figure pictures the item; the 5:4 slot matches its 400x320 stage so every card in a row lines up */}
                       <div className="aspect-[5/4] w-full">

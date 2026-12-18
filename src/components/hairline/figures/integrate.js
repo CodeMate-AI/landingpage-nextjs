@@ -55,7 +55,8 @@ function mount({ stage, svg, read }, value) {
   let back = value;
 
   // fitted with every system at its farthest, so nothing leaves the frame at any setting
-  const C = Cam(45, 0.5, 2.5);
+  // Zoom set so this figure fills its card about as much as the other enterprise figures do
+  const C = Cam(45, 0.5, 2.63);
   fit(C, SYSTEMS.flatMap((s) => [[s.side * (OUT + BMAX + s.half), s.y + 7, 0], [s.side * (OUT + BMAX + s.half), s.y - 7, s.h]]), 200, 166);
   const P = proj(C), front = facing(C);
 

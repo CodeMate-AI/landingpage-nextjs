@@ -15,7 +15,7 @@
 import HL from '../kernel';
 
 const {
-  Cam, fit, proj, facing, rings, rrect, prism, ringAt, poly, seg, rad, clamp,
+  Cam, fit, proj, facing, rings, rrect, prism, poly, seg, rad, clamp,
   tween, tset, tval, tdone, mk, solid, put, flatDot, place, register, pointer, disposer,
 } = HL;
 
@@ -28,7 +28,8 @@ function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let stag = value;
 
-  const C = Cam(45, 0.5, 2.35);
+  // Zoom set so this figure fills its card about as much as the other enterprise figures do
+  const C = Cam(45, 0.5, 2.42);
   fit(C, [[HOOD_IN[0], -PY - 2, 0], [HOOD_OUT[1], PY + 2, 0], [HOOD_IN[0], PY + 2, 0], [HOOD_OUT[1], -PY - 2, 0], [G, -PY, BOOM_Z + BOOM_L]], 200, 166);
   const P = proj(C), front = facing(C);
 

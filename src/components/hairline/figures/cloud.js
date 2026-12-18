@@ -31,7 +31,8 @@ function mount({ stage, svg, read }, value) {
   const bag = disposer();
   let pop = value;
 
-  const C = Cam(45, 0.5, 2.5);
+  // Zoom set so this figure fills its card about as much as the other enterprise figures do
+  const C = Cam(45, 0.5, 2.8);
   fit(C, [[-36, -32, GROUND], [36, 30, GROUND], [-36, 30, GROUND], [36, -30, 0], [-W - 4, -D - 1, topFor(N) + 3], [W + 4, D + 1, topFor(N) + 3]], 200, 160);
   const P = proj(C), front = facing(C);
 
@@ -60,14 +61,16 @@ function mount({ stage, svg, read }, value) {
     if (thick < 0.3) {
       put(b.el, { sil: "", crease: "" });
       b.marks.setAttribute("d", "");
-      // tucked under the cap, which is painted over it
-      place(b.led, P(0, 0, t + 1));
+      // A blade with no room yet hides its LED, so no stray dot floats above the cap
+      b.led.setAttribute("visibility", "hidden");
       return;
     }
     const yf = D + LIP + o, zm = b.z0 + thick / 2;
     put(b.el, prism(P, front, ...rings(-W, D - 6, W, yf, 1.4, 0.7), b.z0, b.z0 + thick));
     b.marks.setAttribute("d", seg(P(-5, yf, zm), P(9, yf, zm)));
     place(b.led, P(-W + 4, yf, zm));
+    // A blade that has room shows its LED again
+    b.led.setAttribute("visibility", "visible");
   }
 
   function draw(now) {
