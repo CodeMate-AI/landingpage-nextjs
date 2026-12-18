@@ -1174,13 +1174,15 @@
    ========================================================================== */
 
 /* Reading Progress */
+/* Pinned to the window's top edge, above the navbar, as a thin line with no track, so it never cuts across the page under the floating nav */
 .reading-progress {
   position: fixed;
-  top: 78px;
-  z-index: 1000;
-  height: 3px;
-  background: rgba(59, 130, 246, 0.12);
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  height: 2px;
   width: 100%;
+  pointer-events: none;
 }
 
 .reading-progress-fill {
