@@ -4,6 +4,8 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ENTERPRISE_ARCHITECTURE_DATA } from '@/data/landingData';
+// Shared section padding keeps the gap between home page sections uniform
+import { SECTION_PY } from '@/lib/section-spacing';
 import EnterpriseDiagram from './EnterpriseDiagrams';
 
 // The SDLC group is drawn as a left-to-right pipeline; the other groups are diagram cards
@@ -26,7 +28,7 @@ export default function EnterpriseArchitectureSection() {
   return (
     <section
       aria-label="Enterprise Architecture and Acceleration Showcase"
-      className="relative w-full bg-[#000000] text-white flex flex-col items-center box-border overflow-hidden pt-10 sm:pt-14 lg:pt-20 2xl:pt-[140px] pb-10 sm:pb-14 lg:pb-20 2xl:pb-[140px] px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-[90px] gap-8 sm:gap-10 lg:gap-[48px] 2xl:gap-[60px] isolate"
+      className={`relative w-full bg-[#000000] text-white flex flex-col items-center box-border overflow-hidden ${SECTION_PY} px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-[90px] gap-8 sm:gap-10 lg:gap-[48px] 2xl:gap-[60px] isolate`}
     >
       {/* ========================================================================= */}
       {/* Headline: From Legacy Systems to Next-Gen Apps                            */}
@@ -70,7 +72,8 @@ export default function EnterpriseArchitectureSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.1 * groupIdx }}
-              className="w-full flex flex-col gap-6 sm:gap-8 py-6 sm:py-8 lg:py-10"
+              // The last group drops its bottom padding so the section's own padding alone sets the gap to the next section
+              className="w-full flex flex-col gap-6 sm:gap-8 py-6 sm:py-8 lg:py-10 last:pb-0"
             >
               <h3 className={GROUP_TITLE_CLASS}>{group.category}</h3>
 

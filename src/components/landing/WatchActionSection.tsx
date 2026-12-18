@@ -4,13 +4,15 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import VideoEmbed from '@/components/video';
 import { WATCH_ACTION_DATA } from '@/data/landingData';
+// Shared section padding keeps the gap between home page sections uniform
+import { SECTION_PY } from '@/lib/section-spacing';
 
 export default function WatchActionSection() {
   return (
     <section
       id="watch-action"
       aria-label="Watch CodeMate in Action"
-      className="relative w-full bg-[#000000] text-white flex flex-col items-center justify-center box-border pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-20 lg:pb-24 2xl:py-[110px] px-4 sm:px-8 2xl:px-[80px] gap-8 sm:gap-10 2xl:gap-[40px] overflow-hidden"
+      className={`relative w-full bg-[#000000] text-white flex flex-col items-center justify-center box-border ${SECTION_PY} px-4 sm:px-8 2xl:px-[80px] gap-8 sm:gap-10 2xl:gap-[40px] overflow-hidden`}
     >
       {/* ========================================================================= */}
       {/* Title: Watch CodeMate in Action                                           */}

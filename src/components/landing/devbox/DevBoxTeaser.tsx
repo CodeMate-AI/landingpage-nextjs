@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { DEVBOX_DATA } from '@/data/landingData';
 import { SEQUENCE } from '@/lib/devbox-film';
+// Shared section padding keeps the gap between home page sections uniform
+import { SECTION_PY } from '@/lib/section-spacing';
 
 // Still of the ZGX Nano with the CodeMate AI logo on the lid; a new file name, since /devbox/* is cached as immutable
 const TEASER_IMAGE = '/devbox/teaser/zgx-nano-codemate.webp';
@@ -29,7 +31,7 @@ export default function DevBoxTeaser() {
 
   return (
     <section
-      className="relative w-full bg-[#050505] overflow-hidden py-12 px-4 sm:py-16 sm:px-8 md:py-20 md:px-10 lg:py-24 lg:px-12 xl:py-[120px] xl:px-[90px]"
+      className={`relative w-full bg-[#050505] overflow-hidden ${SECTION_PY} px-4 sm:px-8 md:px-10 lg:px-12 xl:px-[90px]`}
       aria-labelledby="devbox-teaser-title"
     >
       {/* Phones and tablets read top to bottom: heading, photo, specs, button. From lg the photo takes the right column and the
