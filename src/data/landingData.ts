@@ -561,16 +561,16 @@ export interface EnterpriseArchitectureGroup {
 
 export interface EnterpriseArchitectureSectionData {
   titlePrefix: string;
-  titleAccent: string;
   titleHighlight: string;
+  titleSuffix: string;
   groups: EnterpriseArchitectureGroup[];
 }
 
 export const ENTERPRISE_ARCHITECTURE_DATA: EnterpriseArchitectureSectionData = {
-  // Short two-line headline: the claim first, then who delivers it
-  titlePrefix: 'From Legacy Systems to Next-Gen Apps,',
-  titleAccent: 'Accelerated by',
-  titleHighlight: 'CodeMate AI.',
+  // Two-line headline: the journey first, then the brand (in blue) and what it does for it
+  titlePrefix: 'From Legacy Systems to Next-Gen Apps:',
+  titleHighlight: 'CodeMate AI',
+  titleSuffix: ' Accelerates Your Enterprise Journey.',
   groups: [
     {
       id: 'group-orchestration',

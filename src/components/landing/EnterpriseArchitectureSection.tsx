@@ -36,18 +36,20 @@ export default function EnterpriseArchitectureSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.55 }}
-        className="z-10 w-full max-w-[1740px] flex flex-col items-start lg:items-center text-left lg:text-center"
+        // Left-aligned on every screen, like the page's other section headings
+        className="z-10 w-full max-w-[1740px] flex flex-col items-start text-left"
       >
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] lg:leading-[68px] font-medium text-white tracking-tight text-balance text-left lg:text-center max-w-[1362px]">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] lg:leading-[68px] font-medium text-white tracking-tight text-balance text-left max-w-[1362px]">
           <span className="block">{ENTERPRISE_ARCHITECTURE_DATA.titlePrefix}</span>
+          {/* Second line opens with the brand in blue, then what it does */}
           <span className="block">
-            {ENTERPRISE_ARCHITECTURE_DATA.titleAccent}{' '}
             <span
               translate="no"
               className="bg-linear-to-b from-[#00BFFF] to-[#1E90FF] bg-clip-text text-transparent font-semibold"
             >
               {ENTERPRISE_ARCHITECTURE_DATA.titleHighlight}
             </span>
+            {ENTERPRISE_ARCHITECTURE_DATA.titleSuffix}
           </span>
         </h2>
       </motion.div>
