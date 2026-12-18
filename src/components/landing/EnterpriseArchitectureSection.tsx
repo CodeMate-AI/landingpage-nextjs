@@ -1,163 +1,178 @@
 'use client';
 
-import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import {
+  ArrowRight, ArrowUpRight, BookOpen, Check, CircleCheck, Cloud, FileCode2,
+  FileText, GitBranch, GitPullRequest, MessageSquare, Network, Server, Ticket,
+} from 'lucide-react';
 import { ENTERPRISE_ARCHITECTURE_DATA } from '@/data/landingData';
-// Shared section padding keeps the gap between home page sections uniform
 import { SECTION_PY } from '@/lib/section-spacing';
-import EnterpriseDiagram, { ENTERPRISE_CARD_FILL } from './EnterpriseDiagrams';
+import EnterpriseLifecycle from './EnterpriseLifecycle';
 
-// The SDLC group is drawn as a left-to-right pipeline; the other groups are diagram cards
-const PIPELINE_GROUP_ID = 'group-toolbox';
-
-// Official product logos; scale and height match the Toolbox section so each mark has the same visual weight
-const ITEM_LOGOS: Record<string, { src: string; scale?: string; height?: number }> = {
-  'codemate-work': { src: '/logos/brand/codemate-work-logo.png', height: 21 },
-  'codemate-build': { src: '/logos/brand/codemate-build-logo.png', scale: 'scale-[2.1]' },
-  'codemate-cora': { src: '/logos/brand/codemate-cora-logo.png', scale: 'scale-[1.15]' },
-  'cora-cli': { src: '/logos/brand/codemate-cora-logo.png', scale: 'scale-[1.15]' },
-  'pr-review-agent': { src: '/logos/brand/codemate-pr-review-logo.svg', scale: 'scale-[0.75]' },
+const { capabilities, deployments } = ENTERPRISE_ARCHITECTURE_DATA;
+const icons = {
+  local: Server, cloud: Cloud, hybrid: Network,
 };
+const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300';
+const heading = 'text-3xl font-medium tracking-tight text-balance sm:text-4xl xl:text-5xl leading-[1.15]';
+const body = 'text-sm leading-relaxed text-pretty text-zinc-300 sm:text-base 2xl:text-lg';
 
-// Category title shared by every group so the three groups read as one system
-const GROUP_TITLE_CLASS =
-  'font-(family-name:--font-inter) text-white font-medium text-xl sm:text-2xl lg:text-[22px] 2xl:text-[26px] leading-snug tracking-tight';
+function EnterpriseHorizon() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none relative -z-10 mx-auto h-[clamp(175px,24vw,440px)]">
+      <div className="absolute top-0 left-1/2 aspect-[2] w-[145vw] max-w-[2200px] -translate-x-1/2 sm:w-screen [mask-image:linear-gradient(transparent,black_12%,black_27%,transparent_59%)]">
+        {/* Adapted night map: Solar System Scope, CC BY 4.0. Attribution embedded in the WebP. */}
+        <Image src="/hp/enterprise-earth.webp" alt="" fill unoptimized />
+        <svg viewBox="0 0 1000 500" className="absolute inset-0 size-full motion-reduce:hidden" fill="none">
+          {['M173 148 Q349 26 531 137', 'M531 137 Q637 60 715 210', 'M308 181 Q432 82 531 137'].map((d, index) => (
+            <motion.path
+              key={d}
+              d={d}
+              stroke="#90d5ff"
+              strokeOpacity=".65"
+              strokeWidth=".8"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.4, delay: index * 0.25 }}
+            />
+          ))}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function WorkflowDetail({ id }: { id: typeof capabilities[number]['id'] }) {
+  switch (id) {
+    case 'agents':
+      return (
+        <div className="space-y-3">
+          {['Implement CSV export', 'Run invoice tests', 'Review changes'].map(task => (
+            <div key={task} className="flex items-center gap-2.5">
+              <CircleCheck size={15} className="text-emerald-300/80" />
+              {task}
+            </div>
+          ))}
+        </div>
+      );
+    case 'people':
+      return (
+        <div>
+          <div className="flex items-center gap-2 font-medium"><MessageSquare size={15} /> Reviewer</div>
+          <p className="mt-2 border-l border-zinc-600 pl-3 text-zinc-400">“Verified the headers are there even with no invoices.”</p>
+          <div className="mt-2 flex items-center gap-2 text-emerald-300/80"><Check size={15} /> Approved</div>
+        </div>
+      );
+    case 'tools':
+      return (
+        <div className="relative space-y-3 before:absolute before:top-3 before:bottom-3 before:left-[7px] before:w-px before:bg-white/20">
+          {[
+            { Icon: Ticket, label: 'FIN-248 · Export invoices' },
+            { Icon: GitBranch, label: 'feature/invoice-export' },
+            { Icon: GitPullRequest, label: 'Pull request #248' },
+          ].map(({ Icon, label }) => (
+            <div key={label} className="relative flex items-center gap-2.5">
+              <Icon size={15} className="box-content bg-[#0b0c0e] py-0.5 text-zinc-400" />{label}
+            </div>
+          ))}
+        </div>
+      );
+    case 'context':
+      return (
+        <div className="space-y-3">
+          {[
+            { Icon: BookOpen, label: 'Billing guidelines' },
+            { Icon: FileText, label: 'CSV specification' },
+            { Icon: FileCode2, label: 'invoices.ts' },
+          ].map(({ Icon, label }) => (
+            <div key={label} className="flex items-center gap-2.5">
+              <Icon size={15} className="text-zinc-400" />{label}
+              <Check size={14} className="ml-auto text-sky-300/80" />
+            </div>
+          ))}
+        </div>
+      );
+  }
+}
+
+function Orchestration() {
+  return (
+    <section aria-labelledby="orchestration-heading" className="mx-auto max-w-[1360px] py-5 sm:py-8">
+      <h3 id="orchestration-heading" className="text-2xl font-medium tracking-tight text-balance sm:text-3xl xl:text-4xl 2xl:text-[40px]">
+        Enterprise AI orchestration
+      </h3>
+      <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:mt-9 sm:grid-cols-2 xl:grid-cols-4">
+        {capabilities.map(({ id, title, detail }) => (
+          <li key={id} className="flex flex-col bg-[#0b0c0e] p-6 2xl:p-7">
+            <h4 className="text-xl font-medium tracking-tight">{title}</h4>
+            <p className="mt-2 mb-6 text-sm leading-relaxed text-pretty text-zinc-400 2xl:text-base">{detail}</p>
+            <div className="mt-auto grid min-h-32 content-center border-t border-white/10 pt-5 font-(family-name:--font-inter) text-sm leading-5 text-zinc-300">
+              <span className="sr-only">Invoice export example</span>
+              <WorkflowDetail id={id} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function EnterpriseArchitectureSection() {
   return (
-    <section
-      aria-label="Enterprise Architecture and Acceleration Showcase"
-      className={`relative w-full bg-[#000000] text-white flex flex-col items-center box-border overflow-hidden ${SECTION_PY} px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-[90px] gap-8 sm:gap-10 lg:gap-[48px] 2xl:gap-[60px] isolate`}
-    >
-      {/* ========================================================================= */}
-      {/* Headline: From Legacy Systems to Next-Gen Apps                            */}
-      {/* ========================================================================= */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55 }}
-        // Left-aligned on every screen, like the page's other section headings
-        className="z-10 w-full max-w-[1740px] flex flex-col items-start text-left"
-      >
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] lg:leading-[68px] font-medium text-white tracking-tight text-balance text-left max-w-[1362px]">
-          <span className="block">{ENTERPRISE_ARCHITECTURE_DATA.titlePrefix}</span>
-          {/* Second line opens with the brand in blue, then what it does */}
-          <span className="block">
-            <span
-              translate="no"
-              className="bg-linear-to-b from-[#00BFFF] to-[#1E90FF] bg-clip-text text-transparent font-semibold"
-            >
-              {ENTERPRISE_ARCHITECTURE_DATA.titleHighlight}
-            </span>
-            {ENTERPRISE_ARCHITECTURE_DATA.titleSuffix}
-          </span>
-        </h2>
-      </motion.div>
+    <section id="enterprise" aria-labelledby="enterprise-heading" className={`isolate scroll-mt-10 overflow-hidden bg-black px-4 text-white sm:px-8 md:scroll-mt-4 lg:scroll-mt-0 2xl:px-[90px] ${SECTION_PY}`}>
+      <div className="mx-auto max-w-[1740px] space-y-6 sm:space-y-8 xl:space-y-12">
+        <div>
+          <header className="flex flex-col items-center text-center">
+            <h2 id="enterprise-heading" className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-[44px] md:text-5xl lg:text-[54px] 2xl:text-[64px]">
+              <span translate="no">CodeMate</span> for{' '}
+              <span className="bg-linear-to-b from-[#00BFFF] to-[#1E90FF] bg-clip-text text-transparent">Enterprise</span>
+            </h2>
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-balance text-zinc-300 sm:text-lg lg:text-xl 2xl:text-2xl">
+              Give every team AI agents that understand your codebase, follow your review rules and run on your infrastructure.
+            </p>
+            <Link href="/contact" className={`group mt-7 inline-flex h-12 items-center gap-3 rounded-md bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 lg:text-base ${focus}`}>
+              Talk to sales <ArrowRight size={18} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </header>
+          <EnterpriseHorizon />
+          <EnterpriseLifecycle />
+        </div>
 
-      {/* ========================================================================= */}
-      {/* Groups: ledger rows, with the SDLC group drawn as a pipeline              */}
-      {/* ========================================================================= */}
-      <div className="w-full max-w-[1740px] z-10">
-        {ENTERPRISE_ARCHITECTURE_DATA.groups.map((group, groupIdx) => {
-          const isPipeline = group.id === PIPELINE_GROUP_ID;
-          // Diagram columns: four capabilities fit two per row on tablet, three deployment options one row from sm
-          const columnsClass = group.columns === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4';
+        <Orchestration />
 
-          return (
-            <motion.div
-              key={group.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.1 * groupIdx }}
-              // The last group drops its bottom padding so the section's own padding alone sets the gap to the next section
-              className="w-full flex flex-col gap-6 sm:gap-8 py-6 sm:py-8 lg:py-10 last:pb-0"
-            >
-              <h3 className={GROUP_TITLE_CLASS}>{group.category}</h3>
-
-              {isPipeline ? (
-                // Vertical timeline on mobile and tablet, horizontal pipeline from lg
-                <ol className="relative flex flex-col gap-2 lg:grid lg:grid-cols-5 lg:gap-0 list-none p-0 m-0">
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-[27px] top-[27px] bottom-[27px] w-px bg-white/18 lg:hidden"
-                  >
-                    {/* Pulse runs down the timeline, first stage to last */}
-                    <span className="sdlc-pulse-y" />
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-[10%] right-[10%] top-[27px] h-px bg-white/18 hidden lg:block"
-                  >
-                    {/* Pulse runs left to right along the pipeline, first stage to last */}
-                    <span className="sdlc-pulse-x" />
-                  </span>
-                  {group.items.map((item, step) => {
-                    const logo = ITEM_LOGOS[item.id];
-                    return (
-                      <li
-                        key={item.id}
-                        className="group relative flex items-start gap-4 py-2 lg:py-0 lg:px-3 lg:flex-col lg:items-center lg:text-center min-w-0"
-                      >
-                        {/* Solid node sits over the connector line; it lifts 2px on hover */}
-                        <span className="relative z-10 grid size-[54px] shrink-0 place-items-center rounded-full border border-white/20 bg-[#0b0b0d] transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-y-0">
-                          {/* Ring flashes when the pulse reaches this stage; --step sets when */}
-                          <span aria-hidden="true" className="sdlc-ring" style={{ '--step': step } as React.CSSProperties} />
-                          {logo && (
-                            <Image
-                              src={logo.src}
-                              alt=""
-                              width={28}
-                              height={logo.height ?? 28}
-                              quality={95}
-                              sizes="56px"
-                              // Fixed box keeps the logo inside the circle; the scale only enlarges its transparent padding
-                              className={`object-contain ${logo.height ? 'h-[21px] w-7' : 'size-7'} ${logo.scale ?? ''}`}
-                            />
-                          )}
-                        </span>
-                        <div className="flex flex-col gap-1.5 min-w-0 pt-1 lg:pt-0 lg:max-w-[190px]">
-                          <h4 className="text-white font-semibold text-base sm:text-lg lg:text-[16px] xl:text-[17px] 2xl:text-[19px] leading-snug tracking-tight">
-                            {item.title}
-                          </h4>
-                          <p className="text-white/55 text-sm 2xl:text-[15px] leading-relaxed">
-                            {item.subtitle}
-                          </p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-              ) : (
-                <ul className={`grid grid-cols-1 ${columnsClass} gap-3 sm:gap-4 lg:gap-5 list-none p-0 m-0`}>
-                  {group.items.map((item) => (
-                    // Same surface, radius and border as the Toolbox cards; the cards stay still on hover so only the figure answers the pointer
-                    <li
-                      key={item.id}
-                      className="flex flex-col gap-5 min-w-0 p-5 2xl:p-6 rounded-[8px] border border-white/5"
-                      style={{ backgroundColor: ENTERPRISE_CARD_FILL }}
-                    >
-                      {/* Hairline figure pictures the item; the 5:4 slot matches its 400x320 stage so every card in a row lines up */}
-                      <div className="aspect-[5/4] w-full">
-                        <EnterpriseDiagram id={item.id} />
-                      </div>
-                      <div className="flex flex-col gap-1.5">
-                        <h4 className="text-white font-semibold text-base sm:text-lg lg:text-[17px] 2xl:text-[19px] leading-snug tracking-tight">
-                          {item.title}
-                        </h4>
-                        <p className="text-white/55 text-sm 2xl:text-[15px] leading-relaxed">
-                          {item.subtitle}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </motion.div>
-          );
-        })}
+        <div className="relative isolate mx-auto max-w-[1360px] overflow-hidden rounded-2xl border border-white/10 bg-[#070b11] px-5 pb-7 sm:px-10 sm:pb-10 xl:px-16 xl:pb-14">
+          {/* Color-graded from https://images.unsplash.com/photo-1558494949-ef010cbdcc31 */}
+          <div className="relative -z-10 -mx-5 -mb-10 aspect-[2] sm:absolute sm:inset-y-0 sm:-right-[12%] sm:m-0 sm:aspect-auto sm:h-[85%] sm:w-[85%]">
+            <Image src="/hp/enterprise-infrastructure.webp" fill alt="" sizes="(max-width: 1440px) 90vw, 1200px" className="object-cover" />
+            <div className="absolute inset-0 bg-linear-to-t from-[#070b11] to-transparent to-60%" />
+            <div className="absolute inset-0 hidden bg-linear-to-r from-[#070b11] via-[#070b11]/85 via-25% to-transparent to-75% sm:block" />
+          </div>
+          <div className="pb-9 sm:py-14 lg:py-20">
+            <p className="mb-4 font-medium text-sky-400">Models & deployment</p>
+            <h3 className={`${heading} max-w-[17ch]`}>Choose your model. Decide where it runs.</h3>
+            <p className={`mt-5 max-w-[42ch] sm:w-1/2 ${body}`}>Use a custom model or fine-tune one for your codebase. Match deployment to your data policies and compute needs.</p>
+            <Link href="/contact" className={`mt-6 inline-flex items-center gap-2 text-sm font-medium hover:underline lg:text-base ${focus}`}>
+              Discuss deployment <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+          <dl className="grid gap-7 border-t border-white/20 pt-7 sm:grid-cols-3 lg:gap-12 lg:pt-10">
+            {deployments.map(({ id, title, detail }) => {
+              const Icon = icons[id];
+              return (
+                <div key={id}>
+                  <dt className="flex items-center gap-3 text-lg font-medium tracking-tight xl:text-xl 2xl:text-2xl">
+                    <Icon size={24} strokeWidth={1.6} className="shrink-0 text-sky-400" aria-hidden="true" />
+                    {title}
+                  </dt>
+                  <dd className={`mt-3 ${body}`}>{detail}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </div>
       </div>
     </section>
   );

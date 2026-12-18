@@ -546,117 +546,62 @@ export const SOCIAL_PROOF_DATA: SocialProofSectionData = {
   ],
 };
 
-export interface EnterpriseArchitectureItem {
-  id: string;
-  title: string;
-  subtitle: string;
-}
-
-export interface EnterpriseArchitectureGroup {
-  id: string;
-  category: string;
-  columns: number;
-  items: EnterpriseArchitectureItem[];
-}
-
-export interface EnterpriseArchitectureSectionData {
-  titlePrefix: string;
-  titleHighlight: string;
-  titleSuffix: string;
-  groups: EnterpriseArchitectureGroup[];
-}
-
-export const ENTERPRISE_ARCHITECTURE_DATA: EnterpriseArchitectureSectionData = {
-  // Two-line headline: the journey first, then the brand (in blue) and what it does for it
-  titlePrefix: 'From Legacy Systems to Next-Gen Apps:',
-  titleHighlight: 'CodeMate AI',
-  titleSuffix: ' Accelerates Your Enterprise Journey.',
-  groups: [
+export const ENTERPRISE_ARCHITECTURE_DATA = {
+  lifecycle: {
+    work: {
+      title: 'Work', headline: 'Turn a request into a plan.',
+      detail: 'Finance needs a monthly invoice export. Work brings together team notes and product requirements to define the fields, filters and acceptance criteria.',
+      action: 'Open Work', artifact: 'Product brief',
+    },
+    build: {
+      title: 'Build', headline: 'Prototype the export flow.',
+      detail: 'Turn the brief into a working interface. Let finance try the date filter and preview the columns before engineering starts implementation.',
+      action: 'Open Build', artifact: 'Prototype',
+    },
+    cora: {
+      title: 'CORA', headline: 'Implement it in your IDE.',
+      detail: 'Ask CORA to connect the prototype to your billing service. It can reuse your existing invoice query and format the results as a CSV file.',
+      action: 'Download CORA', artifact: 'invoices.ts',
+    },
+    'cora-cli': {
+      title: 'CORA-CLI', headline: 'Test from the terminal.',
+      detail: 'Run the export tests in your shell. Check that invoices match the selected month and that totals and company names survive the conversion.',
+      action: 'Download CORA-CLI', artifact: 'Terminal',
+    },
+    'pr-review': {
+      title: 'PR Review Agent', headline: 'Catch gaps before merge.',
+      detail: 'Check the pull request against your team’s review rules. The agent flags missing cases and suggests a fix for an engineer to review.',
+      action: 'Get PR Review Agent', artifact: 'Pull request #248',
+    },
+  },
+  capabilities: [
     {
-      id: 'group-orchestration',
-      category: 'Enterprise-Ready AI Orchestration',
-      columns: 4,
-      items: [
-        {
-          id: 'agent-orchestration',
-          title: 'Agent Orchestration',
-          subtitle: 'Coordinate AI agents across workflows',
-        },
-        {
-          id: 'human-in-the-loop',
-          title: 'Human-in-the-loop',
-          subtitle: 'Human oversight and approvals',
-        },
-        {
-          id: 'enterprise-integrations',
-          title: 'Enterprise Integrations',
-          subtitle: 'Connect tools and existing systems',
-        },
-        {
-          id: 'shared-context',
-          title: 'Shared Context & Knowledge',
-          subtitle: 'Leverage organizational context',
-        },
-      ],
+      id: 'agents',
+      title: 'Agent handoffs',
+      detail: 'Coding agents hand off changes for testing and review.',
     },
     {
-      id: 'group-toolbox',
-      // Distinct from the Toolbox headline above so the page does not repeat it
-      category: 'AI Across the SDLC',
-      columns: 5,
-      items: [
-        {
-          id: 'codemate-work',
-          title: 'CodeMate Work',
-          subtitle: 'AI-powered development workspace',
-        },
-        {
-          id: 'codemate-build',
-          title: 'CodeMate Build',
-          subtitle: 'Design and prototype applications',
-        },
-        {
-          id: 'codemate-cora',
-          title: 'CodeMate CORA',
-          subtitle: 'Autonomous coding agent',
-        },
-        {
-          id: 'cora-cli',
-          title: 'CORA-CLI',
-          subtitle: 'AI-powered development in your terminal',
-        },
-        {
-          id: 'pr-review-agent',
-          title: 'PR Review Agent',
-          subtitle: 'Automated code review and quality checks',
-        },
-      ],
+      id: 'people',
+      title: 'Human approval',
+      detail: 'Engineers request changes and decide when to merge.',
     },
     {
-      id: 'group-infrastructure',
-      category: 'Your Models. Your Infrastructure. Your Control.',
-      columns: 3,
-      // Deployment options in order of focus: On-Premise first, then Cloud, then Hybrid
-      items: [
-        {
-          id: 'on-premise',
-          title: 'On-Premise',
-          subtitle: 'Deploy within your own environment',
-        },
-        {
-          id: 'cloud',
-          title: 'Cloud',
-          subtitle: 'Flexible, scalable deployment',
-        },
-        {
-          id: 'hybrid',
-          title: 'Hybrid',
-          subtitle: 'Run workloads across private and public cloud environments.',
-        },
-      ],
+      id: 'tools',
+      title: 'Connected tools',
+      detail: 'Trace a ticket to its branch and pull request.',
+    },
+    {
+      id: 'context',
+      title: 'Shared knowledge',
+      detail: 'Agents use your team’s code, docs and standards.',
     },
   ],
-};
+  deployments: [
+    { id: 'local', title: 'On-premises', detail: 'Run agents inside your network on hardware your team manages.' },
+    { id: 'cloud', title: 'Cloud', detail: 'Add teams and scale workloads without provisioning your own hardware.' },
+    { id: 'hybrid', title: 'Hybrid', detail: 'Keep selected workloads private and use cloud capacity for the rest.' },
+  ],
+} as const;
 
 export interface WatchActionSectionData {
   titlePrefix: string;
