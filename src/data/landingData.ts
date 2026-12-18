@@ -636,6 +636,7 @@ export const ENTERPRISE_ARCHITECTURE_DATA: EnterpriseArchitectureSectionData = {
       id: 'group-infrastructure',
       category: 'Your Models. Your Infrastructure. Your Control.',
       columns: 3,
+      // Deployment options in order of focus: On-Premise first, then Cloud, then Hybrid
       items: [
         {
           id: 'on-premise',
@@ -643,14 +644,14 @@ export const ENTERPRISE_ARCHITECTURE_DATA: EnterpriseArchitectureSectionData = {
           subtitle: 'Deploy within your own environment',
         },
         {
-          id: 'hybrid',
-          title: 'Hybrid',
-          subtitle: 'Run workloads across private and public cloud environments.',
-        },
-        {
           id: 'cloud',
           title: 'Cloud',
           subtitle: 'Flexible, scalable deployment',
+        },
+        {
+          id: 'hybrid',
+          title: 'Hybrid',
+          subtitle: 'Run workloads across private and public cloud environments.',
         },
       ],
     },

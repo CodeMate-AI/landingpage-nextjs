@@ -33,6 +33,10 @@ const FIGURES = {
   approve: () => import('./figures/approve'),
   integrate: () => import('./figures/integrate'),
   context: () => import('./figures/context'),
+  // Deployment option cards (On-Premise, Hybrid, Cloud) on the landing page
+  rack: () => import('./figures/rack'),
+  hybrid: () => import('./figures/hybrid'),
+  cloud: () => import('./figures/cloud'),
 } as const;
 
 export type HairlineFigureName = keyof typeof FIGURES;
