@@ -672,8 +672,9 @@ export const WATCH_ACTION_DATA: WatchActionSectionData = {
   titleHighlight: 'CodeMate',
   titleSuffix: ' in Action',
   title: 'Watch CodeMate in Action',
+  // Caption shown under the Watch CodeMate video
   description:
-    'From developers to non-developers, it acts like your autonomous team mate that assist you in shipping code with AI.',
+    'From developers to non-developers, it acts like your autonomous teammate that assists you in shipping code with AI.',
   buttonText: 'Watch Video',
   youtubeVideoId: 'ux5jJgNkslE',
 };

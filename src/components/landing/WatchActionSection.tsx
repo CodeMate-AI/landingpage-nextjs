@@ -1,18 +1,11 @@
 'use client';
 
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import VideoEmbed from '@/components/video';
 import { WATCH_ACTION_DATA } from '@/data/landingData';
 
 export default function WatchActionSection() {
-  const videoWrapperRef = useRef<HTMLDivElement>(null);
-
-  // Play video only when user approaches/enters section; pause when scrolled away
-  const isInView = useInView(videoWrapperRef, {
-    margin: '150px 0px 150px 0px',
-  });
-
   return (
     <section
       id="watch-action"
@@ -43,15 +36,11 @@ export default function WatchActionSection() {
       {/* ========================================================================= */}
       {/* Static Video Container                                                    */}
       {/* ========================================================================= */}
-      <div ref={videoWrapperRef} className="relative w-full flex items-center justify-center my-1 sm:my-2 2xl:my-0">
-        {/* Static cyan/blue back-glow at full strength; nothing here animates on scroll, so scrolling past stays smooth */}
-        <div className="absolute -inset-4 sm:-inset-10 bg-[radial-gradient(ellipse_at_center,rgba(0,191,255,0.22),rgba(30,144,255,0.06),transparent_70%)] opacity-65 pointer-events-none" />
-
-        {/* Video player card at its full size from the start */}
-        <div className="relative w-full max-w-[880px] lg:max-w-[960px] aspect-video rounded-2xl overflow-hidden border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.85)] bg-zinc-950 z-10">
-          <div className="absolute inset-0 w-full h-full pointer-events-none">
-            <VideoEmbed shouldPlay={isInView} />
-          </div>
+      <div className="relative w-full flex items-center justify-center my-1 sm:my-2 2xl:my-0">
+        {/* Plain rounded card like a media cover: no border, glow or heavy shadow; the player fills it */}
+        {/* Medium width, also capped so a 16:9 card plus the heading (about 240px) fits within one screen height */}
+        <div className="relative w-full max-w-[min(900px,calc((100svh-240px)*16/9))] aspect-video rounded-2xl sm:rounded-[24px] overflow-hidden bg-zinc-950 z-10">
+          <VideoEmbed title={WATCH_ACTION_DATA.title} />
         </div>
       </div>
 
