@@ -3,21 +3,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import {
-  ArrowRight, ArrowUpRight, BookOpen, Check, CircleCheck, Cloud, FileCode2,
-  FileText, GitBranch, GitPullRequest, MessageSquare, Network, Server, Ticket,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ENTERPRISE_ARCHITECTURE_DATA } from '@/data/landingData';
 import { SECTION_PY } from '@/lib/section-spacing';
 import EnterpriseLifecycle from './EnterpriseLifecycle';
+import AgentPortrait from './AgentPortrait';
 
 const { capabilities, deployments } = ENTERPRISE_ARCHITECTURE_DATA;
-const icons = {
-  local: Server, cloud: Cloud, hybrid: Network,
-};
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300';
 const heading = 'text-3xl font-medium tracking-tight text-balance sm:text-4xl xl:text-5xl leading-[1.15]';
-const body = 'text-sm leading-relaxed text-pretty text-zinc-300 sm:text-base 2xl:text-lg';
 
 function EnterpriseHorizon() {
   return (
@@ -45,77 +39,53 @@ function EnterpriseHorizon() {
   );
 }
 
-function WorkflowDetail({ id }: { id: typeof capabilities[number]['id'] }) {
-  switch (id) {
-    case 'agents':
-      return (
-        <div className="space-y-3">
-          {['Implement CSV export', 'Run invoice tests', 'Review changes'].map(task => (
-            <div key={task} className="flex items-center gap-2.5">
-              <CircleCheck size={15} className="text-emerald-300/80" />
-              {task}
-            </div>
-          ))}
-        </div>
-      );
-    case 'people':
-      return (
-        <div>
-          <div className="flex items-center gap-2 font-medium"><MessageSquare size={15} /> Reviewer</div>
-          <p className="mt-2 border-l border-zinc-600 pl-3 text-zinc-400">“Verified the headers are there even with no invoices.”</p>
-          <div className="mt-2 flex items-center gap-2 text-emerald-300/80"><Check size={15} /> Approved</div>
-        </div>
-      );
-    case 'tools':
-      return (
-        <div className="relative space-y-3 before:absolute before:top-3 before:bottom-3 before:left-[7px] before:w-px before:bg-white/20">
-          {[
-            { Icon: Ticket, label: 'FIN-248 · Export invoices' },
-            { Icon: GitBranch, label: 'feature/invoice-export' },
-            { Icon: GitPullRequest, label: 'Pull request #248' },
-          ].map(({ Icon, label }) => (
-            <div key={label} className="relative flex items-center gap-2.5">
-              <Icon size={15} className="box-content bg-[#0b0c0e] py-0.5 text-zinc-400" />{label}
-            </div>
-          ))}
-        </div>
-      );
-    case 'context':
-      return (
-        <div className="space-y-3">
-          {[
-            { Icon: BookOpen, label: 'Billing guidelines' },
-            { Icon: FileText, label: 'CSV specification' },
-            { Icon: FileCode2, label: 'invoices.ts' },
-          ].map(({ Icon, label }) => (
-            <div key={label} className="flex items-center gap-2.5">
-              <Icon size={15} className="text-zinc-400" />{label}
-              <Check size={14} className="ml-auto text-sky-300/80" />
-            </div>
-          ))}
-        </div>
-      );
-  }
-}
-
 function Orchestration() {
   return (
-    <section aria-labelledby="orchestration-heading" className="mx-auto max-w-[1360px] py-5 sm:py-8">
-      <h3 id="orchestration-heading" className="text-2xl font-medium tracking-tight text-balance sm:text-3xl xl:text-4xl 2xl:text-[40px]">
-        Enterprise AI orchestration
-      </h3>
-      <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:mt-9 sm:grid-cols-2 xl:grid-cols-4">
-        {capabilities.map(({ id, title, detail }) => (
-          <li key={id} className="flex flex-col bg-[#0b0c0e] p-6 2xl:p-7">
-            <h4 className="text-xl font-medium tracking-tight">{title}</h4>
-            <p className="mt-2 mb-6 text-sm leading-relaxed text-pretty text-zinc-400 2xl:text-base">{detail}</p>
-            <div className="mt-auto grid min-h-32 content-center border-t border-white/10 pt-5 font-(family-name:--font-inter) text-sm leading-5 text-zinc-300">
-              <span className="sr-only">Invoice export example</span>
-              <WorkflowDetail id={id} />
+    <section aria-labelledby="orchestration-heading" className="relative mx-auto max-w-[1360px] py-6 sm:py-10 lg:grid lg:grid-cols-[1fr_26%] lg:items-center lg:gap-10 xl:gap-16">
+      <div>
+        <h3 id="orchestration-heading" className={`${heading} scroll-mt-28 max-lg:w-[72%] max-[360px]:text-[26px]`}>
+          Enterprise AI orchestration
+        </h3>
+        <dl className="mt-8 grid gap-x-10 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-9 xl:gap-x-16">
+          {capabilities.map(({ title, detail }) => (
+            <div key={title} className="border-t border-white/15 pt-4 sm:pt-5">
+              <dt className="text-lg font-medium tracking-tight sm:text-xl xl:text-[22px]">{title}</dt>
+              <dd className="mt-2 max-w-[42ch] text-sm leading-relaxed text-pretty text-zinc-400 sm:text-base">{detail}</dd>
             </div>
-          </li>
+          ))}
+        </dl>
+      </div>
+      <div className="absolute top-3 right-0 w-24 opacity-60 sm:top-2 sm:w-32 lg:static lg:mt-10 lg:w-full lg:opacity-70">
+        <AgentPortrait />
+      </div>
+    </section>
+  );
+}
+
+function DeploymentOptions() {
+  return (
+    <section
+      id="deployment"
+      aria-labelledby="deployment-heading"
+      className="mx-auto grid max-w-[1360px] scroll-mt-28 items-start gap-y-7 pt-6 sm:pt-8 lg:grid-cols-[42%_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-[6%] lg:content-center"
+    >
+      <div>
+        <h3 id="deployment-heading" className="text-[clamp(1.6rem,7.8vw,2.25rem)] leading-[1.15] font-medium tracking-tight lg:text-[min(3.25vw,2.875rem)]">Models &amp; deployment</h3>
+        <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-pretty text-zinc-300 lg:max-w-[40ch] xl:text-lg">
+          Use your own model or fine-tune one for your codebase. Decide which workloads stay inside your network.
+        </p>
+      </div>
+      <dl className="divide-y divide-white/15 border-y border-white/15 lg:col-start-2 lg:row-span-2">
+        {deployments.map(({ title, detail }) => (
+          <div key={title} className="grid gap-1.5 py-5 sm:grid-cols-[minmax(9rem,1fr)_2.4fr] sm:items-baseline sm:gap-6 sm:py-6">
+            <dt className="text-lg font-medium tracking-tight xl:text-xl">{title}</dt>
+            <dd className="text-sm leading-relaxed text-pretty text-zinc-400 sm:text-base">{detail}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
+      <Link href="/contact" className={`group inline-flex h-12 items-center gap-3 justify-self-start rounded-md bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 ${focus}`}>
+        Discuss deployment <ArrowUpRight size={17} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+      </Link>
     </section>
   );
 }
@@ -143,36 +113,7 @@ export default function EnterpriseArchitectureSection() {
 
         <Orchestration />
 
-        <div className="relative isolate mx-auto max-w-[1360px] overflow-hidden rounded-2xl border border-white/10 bg-[#070b11] px-5 pb-7 sm:px-10 sm:pb-10 xl:px-16 xl:pb-14">
-          {/* Color-graded from https://images.unsplash.com/photo-1558494949-ef010cbdcc31 */}
-          <div className="relative -z-10 -mx-5 -mb-10 aspect-[2] sm:absolute sm:inset-y-0 sm:-right-[12%] sm:m-0 sm:aspect-auto sm:h-[85%] sm:w-[85%]">
-            <Image src="/hp/enterprise-infrastructure.webp" fill alt="" sizes="(max-width: 1440px) 90vw, 1200px" className="object-cover" />
-            <div className="absolute inset-0 bg-linear-to-t from-[#070b11] to-transparent to-60%" />
-            <div className="absolute inset-0 hidden bg-linear-to-r from-[#070b11] via-[#070b11]/85 via-25% to-transparent to-75% sm:block" />
-          </div>
-          <div className="pb-9 sm:py-14 lg:py-20">
-            <p className="mb-4 font-medium text-sky-400">Models & deployment</p>
-            <h3 className={`${heading} max-w-[17ch]`}>Choose your model. Decide where it runs.</h3>
-            <p className={`mt-5 max-w-[42ch] sm:w-1/2 ${body}`}>Use a custom model or fine-tune one for your codebase. Match deployment to your data policies and compute needs.</p>
-            <Link href="/contact" className={`mt-6 inline-flex items-center gap-2 text-sm font-medium hover:underline lg:text-base ${focus}`}>
-              Discuss deployment <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
-          <dl className="grid gap-7 border-t border-white/20 pt-7 sm:grid-cols-3 lg:gap-12 lg:pt-10">
-            {deployments.map(({ id, title, detail }) => {
-              const Icon = icons[id];
-              return (
-                <div key={id}>
-                  <dt className="flex items-center gap-3 text-lg font-medium tracking-tight xl:text-xl 2xl:text-2xl">
-                    <Icon size={24} strokeWidth={1.6} className="shrink-0 text-sky-400" aria-hidden="true" />
-                    {title}
-                  </dt>
-                  <dd className={`mt-3 ${body}`}>{detail}</dd>
-                </div>
-              );
-            })}
-          </dl>
-        </div>
+        <DeploymentOptions />
       </div>
     </section>
   );

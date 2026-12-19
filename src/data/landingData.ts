@@ -576,30 +576,35 @@ export const ENTERPRISE_ARCHITECTURE_DATA = {
   },
   capabilities: [
     {
-      id: 'agents',
-      title: 'Agent handoffs',
-      detail: 'Coding agents hand off changes for testing and review.',
+      title: 'Agent orchestration',
+      detail: 'Agents automatically hand off code changes for testing and review.',
     },
     {
-      id: 'people',
-      title: 'Human approval',
-      detail: 'Engineers request changes and decide when to merge.',
+      title: 'Human-in-the-loop',
+      detail: 'Engineers inspect the changes, request revisions and decide what gets merged.',
     },
     {
-      id: 'tools',
-      title: 'Connected tools',
-      detail: 'Trace a ticket to its branch and pull request.',
+      title: 'Enterprise integrations',
+      detail: 'Connect your issue tracker and repositories to trace each ticket to its pull request.',
     },
     {
-      id: 'context',
-      title: 'Shared knowledge',
-      detail: 'Agents use your team’s code, docs and standards.',
+      title: 'Shared context & knowledge',
+      detail: 'Agents use your code, docs and team standards so you don’t have to repeat instructions.',
     },
   ],
   deployments: [
-    { id: 'local', title: 'On-premises', detail: 'Run agents inside your network on hardware your team manages.' },
-    { id: 'cloud', title: 'Cloud', detail: 'Add teams and scale workloads without provisioning your own hardware.' },
-    { id: 'hybrid', title: 'Hybrid', detail: 'Keep selected workloads private and use cloud capacity for the rest.' },
+    {
+      title: 'On-premises',
+      detail: 'Run agents on servers you manage when code must stay inside your network.',
+    },
+    {
+      title: 'Cloud',
+      detail: 'Add capacity for busy release cycles without maintaining your own servers.',
+    },
+    {
+      title: 'Hybrid',
+      detail: 'Keep core services on private infrastructure and run prototypes in the cloud.',
+    },
   ],
 } as const;
 
