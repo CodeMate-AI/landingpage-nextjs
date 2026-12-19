@@ -5,12 +5,14 @@ import { motion } from 'framer-motion';
 import Counter from '@/components/ui/counter';
 import { Marquee } from '@/components/ui/marquee';
 import { SOCIAL_PROOF_DATA } from '@/data/landingData';
+// Shared section padding keeps the gap between home page sections uniform
+import { SECTION_PY } from '@/lib/section-spacing';
 
 export default function SocialProofSection() {
   return (
     <section
       aria-label="Social Proof and Enterprise Trust"
-      className="relative w-full bg-[rgba(255,255,255,0.02)] text-white flex flex-col items-center box-border overflow-hidden pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-12 lg:pb-14 2xl:pt-[90px] 2xl:pb-[50px] px-4 sm:px-8 2xl:px-[90px] gap-6 sm:gap-8 2xl:gap-[40px]"
+      className={`relative w-full bg-[rgba(255,255,255,0.02)] text-white flex flex-col items-center box-border overflow-hidden ${SECTION_PY} px-4 sm:px-8 2xl:px-[90px] gap-6 sm:gap-8 2xl:gap-[40px]`}
     >
       {/* ========================================================================= */}
       {/* Top Header and Statistics Metrics Row                                     */}

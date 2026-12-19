@@ -1,0 +1,28 @@
+.progress {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, #1e90ff, #65deff);
+  animation: advance 7s linear both;
+}
+
+@keyframes advance {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Keep the current destination stable while someone is navigating to it. */
+.showcase[data-running='false'] .progress,
+.showcase:has(a:focus, input:focus-visible) .progress {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .showcase:has(a:hover) .progress {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress { animation: none; }
+}

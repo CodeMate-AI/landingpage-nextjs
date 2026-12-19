@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 // import HairlineFigure from '@/components/hairline/HairlineFigure';
 import { scrollCarouselByCard } from '@/lib/carousel';
+// Shared section padding keeps the gap between home page sections uniform
+import { SECTION_PY } from '@/lib/section-spacing';
 import { PRODUCT_TABS_DATA, ProductTabItem } from '@/data/landingData';
 
 const TABS = PRODUCT_TABS_DATA.tabs;
@@ -95,7 +97,7 @@ export default function ProductTabsSection() {
     <section
       id="features"
       aria-label="CodeMate Product Details"
-      className="relative w-full bg-[#0C0C0E] text-white flex flex-col items-center box-border overflow-hidden py-12 px-4 sm:py-16 md:py-20 sm:px-8 md:px-10 lg:py-24 lg:px-12 xl:py-[140px] xl:px-[90px] gap-6 sm:gap-8 md:gap-7 xl:gap-10 scroll-mt-24 sm:scroll-mt-24 lg:scroll-mt-28"
+      className={`relative w-full bg-[#0C0C0E] text-white flex flex-col items-center box-border overflow-hidden ${SECTION_PY} px-4 sm:px-8 md:px-10 lg:px-12 xl:px-[90px] gap-6 sm:gap-8 md:gap-7 xl:gap-10 scroll-mt-24 sm:scroll-mt-24 lg:scroll-mt-28`}
     >
       {/* ========================================================================= */}
       {/* Product Header (Responsive Left / Right layout with Navigation Controls)  */}
