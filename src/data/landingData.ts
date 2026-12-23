@@ -220,38 +220,80 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
       description:
         'Turn natural-language prompts and visual designs into functional applications, faster.',
       cards: [
+        // Ordered along the end-to-end Build workflow, served as lossless 16:9 WebP
         {
           id: 'build-1',
-          title: 'Prototype Mode',
+          title: 'Build Home',
           description:
-            'Describe what you want to build and turn your idea into a functional application.',
-          image: '/build/build-prompt-to-app.png',
-          figure: 'prompt-to-app',
+            'Start from a prompt or template and jump straight back into your recent projects.',
+          image: '/build/build-home.webp',
         },
         {
           id: 'build-2',
-          title: 'Figma to Prototype',
-          description:
-            'Translate visual designs into working interfaces and code.',
-          image: '/build/build-figma-to-code.png',
-          figure: 'design-to-code',
-        },
-        {
-          id: 'build-3',
           title: 'Design Mode',
           description:
-            'Explore and refine interface ideas while shaping the experience you want to build.',
-          image: '/build/build-design-mode.png',
+            'Edit elements, refine layouts, and prompt targeted changes directly on the interactive canvas.',
+          image: '/build/build-design-mode.webp',
           figure: 'design-mode',
         },
         {
-          id: 'build-4',
-          title: 'Artifact Mode',
+          id: 'build-3',
+          title: 'Prototype Mode',
           description:
-            'Generate animated explainers, diagrams, and interactive presentations effortlessly from a single prompt.',
-          image: '/build/build-artifact-mode.png',
-          imageFit: 'fill',
-          figure: 'artifact-mode',
+            'Turn your screens into interactive prototypes right from the side panel, ready to test and export.',
+          image: '/build/build-prototype-mode.webp',
+          figure: 'prompt-to-app',
+        },
+        {
+          id: 'build-4',
+          title: 'Figma to Prototype',
+          description:
+            'Import a Figma frame or file URL and translate visual designs into working interfaces.',
+          image: '/build/build-figma-to-prototype.webp',
+          figure: 'design-to-code',
+        },
+        {
+          id: 'build-5',
+          title: 'Play Mode',
+          description:
+            'Preview your designs full-screen and test interactions across desktop, tablet, and mobile views.',
+          image: '/build/build-play-mode.webp',
+        },
+        {
+          id: 'build-6',
+          title: 'Share & Publish',
+          description:
+            'Share a link, open the live site, download source files, or publish updates in one click.',
+          image: '/build/build-share-publish.webp',
+        },
+        // Visual rules card sits alongside Skills in the Build workflow
+        {
+          id: 'build-7',
+          title: 'Design Systems',
+          description:
+            'Keep one source of truth for colors, typography, spacing, components, and motion across generated screens.',
+          image: '/build/build-design-systems.webp',
+        },
+        {
+          id: 'build-8',
+          title: 'Skills',
+          description:
+            'Apply reusable design and prototyping instructions, or add custom skills for Build.',
+          image: '/build/build-skills.webp',
+        },
+        {
+          id: 'build-9',
+          title: 'My Projects',
+          description:
+            'Browse, search, and filter all your Design, App, and Figma builds in one workspace.',
+          image: '/build/build-my-projects.webp',
+        },
+        {
+          id: 'build-10',
+          title: 'Community Showcase',
+          description:
+            'Explore, search, and get inspired by builds published by the CodeMate community.',
+          image: '/build/build-community-showcase.webp',
         },
       ],
     },
