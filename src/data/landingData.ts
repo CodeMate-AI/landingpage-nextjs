@@ -157,45 +157,58 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
       description:
         'Turn ideas, requirements, and scattered information into clear, actionable plans for software development.',
       cards: [
+        // Ordered to highlight the updated Work views first, served as lossless WebP for faster loading
         {
           id: 'work-1',
-          title: 'Rules & Context',
+          title: 'Usage & Activity',
           description:
-            'Define instructions, attach files, and reference remote resources to guide how Work handles tasks.',
-          image: '/work/work-rules-context.png',
-          figure: 'rulebook',
+            'Monitor requests, token usage, and activity trends right from your Work home screen.',
+          image: '/work/work-usage-activity.webp',
         },
         {
           id: 'work-2',
           title: 'MCP Connectors',
           description:
             'Connect external services through MCP to bring relevant information and workflows into Work.',
-          image: '/work/work-connected-tools.png',
+          image: '/work/work-connected-tools.webp',
           figure: 'connectors',
         },
         {
           id: 'work-3',
-          title: 'Research & Explore',
+          title: 'Rules & Context',
           description:
-            'Investigate ideas, explore possibilities, and gather the context you need before making decisions.',
-          image: '/work/work-research-explore.png',
-          figure: 'lens',
+            'Define instructions, attach files, and reference remote resources to guide how Work handles tasks.',
+          image: '/work/work-rules-context.webp',
+          figure: 'rulebook',
         },
         {
           id: 'work-4',
           title: 'Resources & Knowledge Base',
           description:
             'Organize files, documents, and project resources in one searchable workspace.',
-          image: '/work/work-resources-knowledge.png',
+          image: '/work/work-resources-knowledge.webp',
           figure: 'library',
         },
         {
           id: 'work-5',
-          title: 'Requirements to Plans',
+          title: 'Incognito Mode',
           description:
-            'Structure requirements into clear scopes, deliverables, and actionable next steps.',
-          image: '/work/work-requirements-to-plans.png',
-          figure: 'plan',
+            'Start private chats that stay out of your history, search, and saved documents.',
+          image: '/work/work-incognito-mode.webp',
+        },
+        {
+          id: 'work-6',
+          title: 'Projects',
+          description:
+            'Group related chats, files, and context into dedicated projects you can revisit anytime.',
+          image: '/work/work-projects.webp',
+        },
+        {
+          id: 'work-7',
+          title: 'Preferences',
+          description:
+            'Customize default instructions, nickname, and home screen charts to fit how you work.',
+          image: '/work/work-preferences.webp',
         },
       ],
     },
