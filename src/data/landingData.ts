@@ -603,31 +603,39 @@ export const SOCIAL_PROOF_DATA: SocialProofSectionData = {
 
 export const ENTERPRISE_ARCHITECTURE_DATA = {
   // Product names use the same casing as TOOLBOX_DATA, so both sections name each product the same way
+  // `image` is a product screenshot; `zoom` enlarges it and `left`/`top` (percent) set the point where the close-up starts
+  // Build has a separate `panelImage`, so its design can fill the card at any height with the panel beside it
   lifecycle: {
     work: {
       title: 'Work', headline: 'Turn a request into a plan.',
-      detail: 'Finance needs a monthly invoice export. Work brings together team notes and product requirements to define the fields, filters and acceptance criteria.',
-      action: 'Open Work', artifact: 'Product brief',
+      detail: 'Work connects to the tools your business teams already use, from Slack and Jira to your CRM and ERP, and turns what it finds into a clear plan.',
+      action: 'Open Work', tools: ['Slack', 'Gmail', 'Jira', 'Google Drive', 'Notion'],
+      image: '/work/work-connected-tools.webp', imageAlt: 'Connectors screen in CodeMate Work', width: 1920, height: 1080, zoom: 1.68, left: 21.5, top: 6,
     },
     build: {
-      title: 'Build', headline: 'Prototype the export flow.',
-      detail: 'Turn the brief into a working interface. Let finance try the date filter and preview the columns before engineering starts implementation.',
-      action: 'Open Build', artifact: 'Prototype',
+      title: 'Build', headline: 'Turn designs into prototypes.',
+      detail: 'Import a Figma frame or describe an idea. Build turns it into a working interface your team can try before engineering starts.',
+      action: 'Open Build', tools: ['Figma'],
+      image: '/build/build-prototype-design.webp', imageAlt: 'Film archive page designed in CodeMate Build',
+      panelImage: '/build/build-prototype-panel.webp', panelAlt: 'Create a prototype panel in CodeMate Build',
     },
     cora: {
       title: 'Cora', headline: 'Implement it in your IDE.',
-      detail: 'Ask Cora to connect the prototype to your billing service. It can reuse your existing invoice query and format the results as a CSV file.',
-      action: 'Download Cora', artifact: 'invoices.ts',
+      detail: 'Ask Cora to write, debug and refactor code in VS Code, Antigravity, Windsurf or JetBrains. It reads your codebase and shows each change for you to review.',
+      action: 'Download Cora', tools: ['VS Code', 'Antigravity', 'Windsurf', 'IntelliJ IDEA', 'JetBrains'],
+      image: '/cora/cora-agentic-coding.png', imageAlt: 'Cora editing code inside an IDE', width: 1920, height: 1080, zoom: 1.7, left: 0, top: 4.5,
     },
     'cora-cli': {
-      title: 'Cora CLI', headline: 'Test from the terminal.',
-      detail: 'Run the export tests in your shell. Check that invoices match the selected month and that totals and company names survive the conversion.',
-      action: 'Download Cora CLI', artifact: 'Terminal',
+      title: 'Cora CLI', headline: 'Work from the terminal.',
+      detail: 'Ask questions, fix bugs and run tests without leaving your shell. Cora CLI works in Bash, PowerShell and Command Prompt.',
+      action: 'Download Cora CLI', tools: ['Bash', 'PowerShell', 'Command Prompt'],
+      image: '/cora-cli/cora-cli-natural-language-commands.png', imageAlt: 'Cora CLI answering a question about a codebase', width: 1920, height: 1080, zoom: 1.8, left: 0, top: 0,
     },
     'pr-review': {
       title: 'PR Review Agent', headline: 'Catch gaps before merge.',
-      detail: 'Check the pull request against your team’s review rules. The agent flags missing cases and suggests a fix for an engineer to review.',
-      action: 'Get PR Review Agent', artifact: 'Pull request #248',
+      detail: 'The agent writes the pull request title and summary, then checks the code against your team’s review rules. Copy a ready-made prompt for any suggested fix straight into your coding agent.',
+      action: 'Get PR Review Agent', tools: ['GitHub', 'GitLab', 'Bitbucket', 'Azure DevOps'],
+      image: '/pr-review/pr-actionable-improvements.png', imageAlt: 'Suggested change from the PR Review Agent', width: 1500, height: 900, zoom: 1.6, left: 9.5, top: 17,
     },
   },
   capabilities: [

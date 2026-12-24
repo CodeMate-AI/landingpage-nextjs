@@ -11,14 +11,15 @@
   to { transform: scaleX(1); }
 }
 
-/* Keep the current destination stable while someone is navigating to it. */
+/* Pause the rotation off screen and while keyboard focus is on a tab or inside the card */
 .showcase[data-running='false'] .progress,
-.showcase:has(a:focus, input:focus-visible) .progress {
+.showcase:has(input:focus-visible, .card :focus-visible) .progress {
   animation-play-state: paused;
 }
 
+/* Pause while the pointer rests on the card, so nobody loses the text they are reading */
 @media (hover: hover) {
-  .showcase:has(a:hover) .progress {
+  .showcase:has(.card:hover) .progress {
     animation-play-state: paused;
   }
 }

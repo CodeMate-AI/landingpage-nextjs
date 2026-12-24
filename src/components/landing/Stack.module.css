@@ -1,0 +1,24 @@
+/* Two-class selectors, because the editor styles set `transition: none` on every element with one-class weight */
+.stack .active,
+.stack .hidden {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* The old item fades out while still visible and the new one follows a beat later, so the change never blinks */
+.stack .active {
+  transition: opacity 0.5s ease-out 0.1s, visibility 0.5s ease-out 0.1s;
+}
+
+.stack .hidden {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease-out, visibility 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack .active,
+  .stack .hidden {
+    transition: none;
+  }
+}
