@@ -210,10 +210,10 @@ export default function ProductTabsSection() {
                   <article
                     key={card.id || `card-${idx}`}
                     data-carousel-card
-                    className="group flex flex-col items-start gap-2.5 sm:gap-4 w-full min-w-full sm:min-w-0 sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-64px)/3)] shrink-0 transition-transform duration-300 snap-start"
+                    className="flex flex-col items-start gap-2.5 sm:gap-4 w-full min-w-full sm:min-w-0 sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-64px)/3)] shrink-0 transition-transform duration-300 snap-start"
                   >
                     {/* Media Container: Background+Border+Shadow */}
-                    <div className="relative w-full aspect-video bg-[#121216] border border-white/6 rounded-[12px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.35)] overflow-hidden transition-all duration-300 group-hover:border-white/15">
+                    <div className="relative w-full aspect-video bg-[#121216] border border-white/6 rounded-[12px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.35)] overflow-hidden">
                       {/*
                         Animated SVGs (HairlineFigure) commented out in favor of product images:
                         card.figure ? (
