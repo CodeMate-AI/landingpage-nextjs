@@ -415,44 +415,67 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
         'Use natural language to work with your terminal, troubleshoot errors, and improve code without leaving the command line.',
       cards: [
         {
-          id: 'cli-1',
-          title: 'Natural Language Commands',
+          id: 'cli-14',
+          title: 'Cora in Your Terminal',
           description:
-            'Describe what you want to do and get executable terminal commands without memorizing syntax.',
-          image: '/cora-cli/cora-cli-natural-language-commands.png',
-          figure: 'nlcmd',
+            'Run Cora in PowerShell, Bash or Command Prompt, and ask for what you need in plain language.',
+          image: '/cora-cli/cora-cli-terminal.webp',
         },
         {
-          id: 'cli-2',
-          title: 'Debug from the Terminal',
+          id: 'cli-7',
+          title: 'Slash Commands',
           description:
-            'Investigate errors and get AI-assisted guidance to help diagnose and resolve issues.',
-          image: '/cora-cli/cora-cli-debug-terminal.png',
-          figure: 'termdebug',
+            'Type / to review changes, rewind to an earlier prompt, fork a conversation or start a new one.',
+          image: '/cora-cli/cora-cli-slash-commands.webp',
         },
         {
-          id: 'cli-3',
-          title: 'Review & Improve Code',
+          id: 'cli-8',
+          title: 'Choose Your Models',
           description:
-            'Get code-review feedback and optimization suggestions from your command-line workflow.',
-          image: '/cora-cli/cora-cli-review-improve.png',
-          figure: 'review',
+            'Pick one model for the main work and another for subtasks, and set how much effort each puts in.',
+          image: '/cora-cli/cora-cli-models.webp',
         },
         {
-          id: 'cli-4',
-          title: 'Process Monitoring',
+          id: 'cli-6',
+          title: 'Work Toward a Goal',
           description:
-            'Monitor development processes and get suggestions based on errors printed to the console.',
-          image: '/cora-cli/cora-cli-process-monitoring.png',
-          figure: 'monitor',
+            'Set a goal and Cora plans, runs commands and edits code over several turns until it is met.',
+          image: '/cora-cli/cora-cli-goals.webp',
         },
         {
-          id: 'cli-5',
-          title: 'Work in Your Existing Shell',
+          id: 'cli-9',
+          title: 'MCP Servers',
           description:
-            'Access AI-assisted development from familiar terminal environments, including Bash, PowerShell, and Command Prompt.',
-          image: '/cora-cli/cora-cli-existing-shell.webp',
-          figure: 'shells',
+            'Connect GitHub, Google Docs, your file system and other tools, and manage them from the terminal.',
+          image: '/cora-cli/cora-cli-mcp-servers.webp',
+        },
+        {
+          id: 'cli-10',
+          title: 'Skills',
+          description:
+            'Add your own skills and call them by name, for one project or for everything you work on.',
+          image: '/cora-cli/cora-cli-skills.webp',
+        },
+        {
+          id: 'cli-11',
+          title: 'Rules',
+          description:
+            'Add your own standing instructions for Cora to follow every turn, and switch any of them on or off.',
+          image: '/cora-cli/cora-cli-rules.webp',
+        },
+        {
+          id: 'cli-12',
+          title: 'Workflows',
+          description:
+            'Save your own procedures, such as a UI review or a mobile layout check, and run them by name.',
+          image: '/cora-cli/cora-cli-workflows.webp',
+        },
+        {
+          id: 'cli-13',
+          title: 'Keyboard Shortcuts',
+          description:
+            'Switch modes, paste an image, rewind or start a new session without leaving the keyboard.',
+          image: '/cora-cli/cora-cli-shortcuts.webp',
         },
       ],
     },
