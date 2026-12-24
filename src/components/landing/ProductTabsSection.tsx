@@ -234,6 +234,7 @@ export default function ProductTabsSection() {
                         ) : null
                       */}
                       {/* unoptimized preserves 100% lossless fidelity without Next.js downsampling */}
+                      {/* The 1% scale covers the hairline gap the border leaves beside a 16:9 image, so no second line shows */}
                       <Image
                         src={card.image}
                         alt={card.title}
@@ -241,7 +242,7 @@ export default function ProductTabsSection() {
                         unoptimized
                         className={`${
                           card.imageFit === 'fill' ? 'object-fill' : 'object-contain'
-                        } object-center transition-none`}
+                        } object-center scale-[1.01] transition-none`}
                       />
                     </div>
 

@@ -306,44 +306,95 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
         'Work with an AI coding agent that understands your codebase and helps you implement, debug, and improve software.',
       cards: [
         {
-          id: 'cora-1',
-          title: 'Codebase Understanding',
+          id: 'cora-15',
+          title: 'Cora in Your IDE',
           description:
-            'Work with code in context, using relationships between files and your existing project knowledge.',
-          image: '/cora/cora-codebase-understanding.png',
-          figure: 'depgraph',
+            'Keep Cora open beside your code and move from a question to a change without leaving the editor.',
+          image: '/cora/cora-in-your-ide.webp',
         },
         {
-          id: 'cora-2',
-          title: 'Agentic Coding',
+          id: 'cora-7',
+          title: 'Modes for Every Task',
           description:
-            'Delegate coding tasks to an AI agent that can help implement changes across your project.',
-          image: '/cora/cora-agentic-coding.png',
-          figure: 'agent',
+            'Ask questions, plan a change, write code or review it. Switch modes from the message box.',
+          image: '/cora/cora-modes.webp',
         },
         {
-          id: 'cora-3',
-          title: 'Debug & Fix',
+          id: 'cora-8',
+          title: 'Choose Your Models',
           description:
-            'Identify syntax, logical, and runtime issues, understand their causes, and work toward targeted fixes.',
-          image: '/cora/cora-debug-fix.png',
-          figure: 'debug',
+            'Pick one model for the main task and another for its subtasks, right from the message box.',
+          image: '/cora/cora-models.webp',
         },
         {
-          id: 'cora-4',
-          title: 'Refactor & Optimize',
+          id: 'cora-16',
+          title: 'Memory & Context',
           description:
-            'Improve code quality, readability, and efficiency with context-aware suggestions.',
-          image: '/cora/cora-refactor-optimize.png',
-          figure: 'refactor',
+            'Type @ to point Cora at files, terminals, Git, past chats and MCP tools, or recall what it remembers.',
+          image: '/cora/cora-context-memory.webp',
         },
         {
-          id: 'cora-5',
-          title: 'Test Generation',
+          id: 'cora-17',
+          title: 'Slash Commands',
           description:
-            'Generate unit tests for your code and inspect results to validate implementation behavior.',
-          image: '/cora/cora-test-generation.png',
-          figure: 'tests',
+            'Type / to manage permissions, MCP servers, rules, workflows and skills, or check your chat status.',
+          image: '/cora/cora-slash-commands.webp',
+        },
+        {
+          id: 'cora-9',
+          title: 'Skills',
+          description:
+            'Add your own skills, such as accessibility audits or responsive polish, and turn each one on or off.',
+          image: '/cora/cora-skills.webp',
+        },
+        {
+          id: 'cora-10',
+          title: 'Rules',
+          description:
+            'Add your own instructions for one project or for all your work, and Cora follows them as it codes.',
+          image: '/cora/cora-rules.webp',
+        },
+        {
+          id: 'cora-11',
+          title: 'Workflows',
+          description:
+            'Save your own steps for common tasks, such as bug fixes and UI reviews, and reuse them whenever you need.',
+          image: '/cora/cora-workflows.webp',
+        },
+        {
+          id: 'cora-12',
+          title: 'MCP Servers',
+          description:
+            'Connect GitHub, Google Docs, your file system and other tools, so Cora can work with them from your IDE.',
+          image: '/cora/cora-mcp-servers.webp',
+        },
+        {
+          id: 'cora-18',
+          title: 'Approvals',
+          description:
+            'Decide what Cora can do without asking, from reading files to running commands and using MCP tools.',
+          image: '/cora/cora-approvals.webp',
+        },
+        {
+          id: 'cora-13',
+          title: 'Chat History & Forks',
+          description:
+            'Search past chats by project and month, fork a conversation to try another direction and clear old ones.',
+          image: '/cora/cora-chat-history.webp',
+        },
+        {
+          id: 'cora-14',
+          title: 'Usage & Activity',
+          description:
+            'See your token usage over the last 30 days, your daily average and your most active days.',
+          image: '/cora/cora-usage-activity.webp',
+        },
+        {
+          id: 'cora-19',
+          title: 'Appearance',
+          description:
+            'Make the chat your own with wallpapers, a compact or expanded message box and in-chat todos.',
+          image: '/cora/cora-appearance.webp',
         },
         {
           id: 'cora-6',
@@ -400,7 +451,7 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
           title: 'Work in Your Existing Shell',
           description:
             'Access AI-assisted development from familiar terminal environments, including Bash, PowerShell, and Command Prompt.',
-          image: '/cora-cli/cora-cli-existing-shell.png',
+          image: '/cora-cli/cora-cli-existing-shell.webp',
           figure: 'shells',
         },
       ],
@@ -465,7 +516,7 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
           title: 'Automated PR Reviews',
           description:
             'Analyze pull requests and surface potential issues with structured, actionable feedback.',
-          image: '/pr-review/pr-automated-reviews.png',
+          image: '/pr-review/pr-automated-reviews.webp',
           figure: 'prreview',
         },
         {
@@ -473,7 +524,7 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
           title: 'Security & Quality Checks',
           description:
             'Identify potential security concerns, code smells, complexity, and maintainability issues.',
-          image: '/pr-review/pr-security-quality.png',
+          image: '/pr-review/pr-security-quality.webp',
           figure: 'prshield',
         },
         {
@@ -481,7 +532,7 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
           title: 'Actionable Improvements',
           description:
             'Get AI-generated suggestions to improve readability, performance, and coding practices.',
-          image: '/pr-review/pr-actionable-improvements.png',
+          image: '/pr-review/pr-actionable-improvements.webp',
           figure: 'prsuggest',
         },
         {
@@ -489,7 +540,7 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
           title: 'PR Documentation',
           description:
             'Generate pull request descriptions, code walkthroughs, labels, and changelog updates.',
-          image: '/pr-review/pr-documentation.png',
+          image: '/pr-review/pr-documentation.webp',
           figure: 'prdocs',
         },
       ],
