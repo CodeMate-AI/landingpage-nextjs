@@ -44,7 +44,8 @@ function Orchestration() {
   return (
     <section aria-labelledby="orchestration-heading" className="relative mx-auto max-w-[1360px] py-6 sm:py-10 lg:grid lg:grid-cols-[1fr_26%] lg:items-center lg:gap-10 xl:gap-16">
       <div>
-        <h3 id="orchestration-heading" className={`${heading} scroll-mt-28 max-lg:w-[72%]`}>
+        {/* Below desktop the robot sits beside the title, so the row keeps its height and the list never runs under it */}
+        <h3 id="orchestration-heading" className={`${heading} scroll-mt-28 max-lg:flex max-lg:min-h-16 max-lg:w-[72%] max-lg:items-center`}>
           Enterprise AI orchestration
         </h3>
         <dl className="mt-8 grid gap-x-10 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-9 xl:gap-x-16">
