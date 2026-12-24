@@ -69,11 +69,12 @@ function ProductPanel({ id, link }: { id: Product; link: string }) {
       <div className="self-center pr-5 sm:pr-9 lg:pr-0 lg:pb-12 xl:pb-16">
         <h4 className="text-2xl font-medium tracking-tight text-balance xl:text-3xl">{headline}</h4>
         <p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-pretty text-zinc-300 sm:text-base 2xl:text-lg">{detail}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4">
-          <Link href={link} className="inline-flex items-center gap-2 text-sm font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-sky-300">
+        <div className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-4 min-[360px]:flex-nowrap sm:gap-x-5">
+          <Link href={link} className="inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap hover:underline sm:gap-2 focus-visible:outline-2 focus-visible:outline-sky-300">
             {action} <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-          <ul aria-label="Works with" className="flex items-center gap-4 text-zinc-300 sm:border-l sm:border-white/20 sm:pl-5">
+          {/* Smaller icons on phones, so the longest link and its icons share one line; below 360px they move under the link */}
+          <ul aria-label="Works with" className="flex basis-full items-center gap-1.5 text-zinc-300 min-[360px]:basis-auto min-[360px]:border-l min-[360px]:border-white/20 min-[360px]:pl-2.5 min-[375px]:gap-2 sm:gap-4 sm:pl-5 [&_svg]:size-4 min-[375px]:[&_svg]:size-[18px] sm:[&_svg]:size-[21px]">
             {tools.map(tool => {
               const Icon = toolIcons[tool];
               return (
@@ -87,7 +88,8 @@ function ProductPanel({ id, link }: { id: Product; link: string }) {
         </div>
       </div>
       {/* Runs off the card's right and bottom edges, so the screenshot reads as a close-up of a larger window */}
-      <div className="relative aspect-4/3 overflow-hidden rounded-tl-xl border-t border-l border-white/15 bg-[#0c1016] shadow-[0_20px_48px_#0005] sm:aspect-16/10 lg:aspect-auto lg:min-h-88 2xl:min-h-100">
+      {/* When stacked, it stays on the bottom edge, so it sits in the same place on every card whatever the text length */}
+      <div className="relative aspect-4/3 self-end overflow-hidden rounded-tl-xl border-t border-l border-white/15 bg-[#0c1016] shadow-[0_20px_48px_#0005] sm:aspect-16/10 lg:aspect-auto lg:min-h-88 lg:self-stretch 2xl:min-h-100">
         <CloseUp id={id} />
       </div>
     </div>
