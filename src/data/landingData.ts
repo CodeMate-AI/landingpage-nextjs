@@ -602,6 +602,7 @@ export const SOCIAL_PROOF_DATA: SocialProofSectionData = {
 };
 
 export const ENTERPRISE_ARCHITECTURE_DATA = {
+  // Product names use the same casing as TOOLBOX_DATA, so both sections name each product the same way
   lifecycle: {
     work: {
       title: 'Work', headline: 'Turn a request into a plan.',
@@ -614,14 +615,14 @@ export const ENTERPRISE_ARCHITECTURE_DATA = {
       action: 'Open Build', artifact: 'Prototype',
     },
     cora: {
-      title: 'CORA', headline: 'Implement it in your IDE.',
-      detail: 'Ask CORA to connect the prototype to your billing service. It can reuse your existing invoice query and format the results as a CSV file.',
-      action: 'Download CORA', artifact: 'invoices.ts',
+      title: 'Cora', headline: 'Implement it in your IDE.',
+      detail: 'Ask Cora to connect the prototype to your billing service. It can reuse your existing invoice query and format the results as a CSV file.',
+      action: 'Download Cora', artifact: 'invoices.ts',
     },
     'cora-cli': {
-      title: 'CORA-CLI', headline: 'Test from the terminal.',
+      title: 'Cora CLI', headline: 'Test from the terminal.',
       detail: 'Run the export tests in your shell. Check that invoices match the selected month and that totals and company names survive the conversion.',
-      action: 'Download CORA-CLI', artifact: 'Terminal',
+      action: 'Download Cora CLI', artifact: 'Terminal',
     },
     'pr-review': {
       title: 'PR Review Agent', headline: 'Catch gaps before merge.',
