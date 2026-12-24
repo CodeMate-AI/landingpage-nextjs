@@ -11,7 +11,8 @@ import AgentPortrait from './AgentPortrait';
 
 const { capabilities, deployments } = ENTERPRISE_ARCHITECTURE_DATA;
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300';
-const heading = 'text-3xl font-medium tracking-tight text-balance sm:text-4xl xl:text-5xl leading-[1.15]';
+// On phones the section steps down 30, 22, 18, 16px, so its titles match the other sections and leave room for the text
+const heading = 'text-[22px] font-medium tracking-tight text-balance sm:text-4xl xl:text-5xl leading-[1.15]';
 
 function EnterpriseHorizon() {
   return (
@@ -43,13 +44,13 @@ function Orchestration() {
   return (
     <section aria-labelledby="orchestration-heading" className="relative mx-auto max-w-[1360px] py-6 sm:py-10 lg:grid lg:grid-cols-[1fr_26%] lg:items-center lg:gap-10 xl:gap-16">
       <div>
-        <h3 id="orchestration-heading" className={`${heading} scroll-mt-28 max-lg:w-[72%] max-[360px]:text-[26px]`}>
+        <h3 id="orchestration-heading" className={`${heading} scroll-mt-28 max-lg:w-[72%]`}>
           Enterprise AI orchestration
         </h3>
         <dl className="mt-8 grid gap-x-10 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-9 xl:gap-x-16">
           {capabilities.map(({ title, detail }) => (
             <div key={title} className="border-t border-white/15 pt-4 sm:pt-5">
-              <dt className="text-lg font-medium tracking-tight sm:text-xl xl:text-[22px]">{title}</dt>
+              <dt className="text-base font-medium tracking-tight sm:text-xl xl:text-[22px]">{title}</dt>
               <dd className="mt-2 max-w-[42ch] text-sm leading-relaxed text-pretty text-zinc-400 sm:text-base">{detail}</dd>
             </div>
           ))}
@@ -70,7 +71,7 @@ function DeploymentOptions() {
       className="mx-auto grid max-w-[1360px] scroll-mt-28 items-start gap-y-7 pt-6 sm:pt-8 lg:grid-cols-[42%_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-[6%] lg:content-center"
     >
       <div>
-        <h3 id="deployment-heading" className="text-[clamp(1.6rem,7.8vw,2.25rem)] leading-[1.15] font-medium tracking-tight lg:text-[min(3.25vw,2.875rem)]">Models &amp; deployment</h3>
+        <h3 id="deployment-heading" className="text-[22px] leading-[1.15] font-medium tracking-tight sm:text-4xl lg:text-[min(3.25vw,2.875rem)]">Models &amp; deployment</h3>
         <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-pretty text-zinc-300 lg:max-w-[40ch] xl:text-lg">
           Use your own model or fine-tune one for your codebase. Decide which workloads stay inside your network.
         </p>
@@ -78,7 +79,7 @@ function DeploymentOptions() {
       <dl className="divide-y divide-white/15 border-y border-white/15 lg:col-start-2 lg:row-span-2">
         {deployments.map(({ title, detail }) => (
           <div key={title} className="grid gap-1.5 py-5 sm:grid-cols-[minmax(9rem,1fr)_2.4fr] sm:items-baseline sm:gap-6 sm:py-6">
-            <dt className="text-lg font-medium tracking-tight xl:text-xl">{title}</dt>
+            <dt className="text-base font-medium tracking-tight sm:text-lg xl:text-xl">{title}</dt>
             <dd className="text-sm leading-relaxed text-pretty text-zinc-400 sm:text-base">{detail}</dd>
           </div>
         ))}
@@ -96,7 +97,7 @@ export default function EnterpriseArchitectureSection() {
       <div className="mx-auto max-w-[1740px] space-y-6 sm:space-y-8 xl:space-y-12">
         <div>
           <header className="flex flex-col items-center text-center">
-            <h2 id="enterprise-heading" className="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-[44px] md:text-5xl lg:text-[54px] 2xl:text-[64px]">
+            <h2 id="enterprise-heading" className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[44px] md:text-5xl lg:text-[54px] 2xl:text-[64px]">
               <span translate="no">CodeMate</span> for{' '}
               <span className="bg-linear-to-b from-[#00BFFF] to-[#1E90FF] bg-clip-text text-transparent">Enterprise</span>
             </h2>

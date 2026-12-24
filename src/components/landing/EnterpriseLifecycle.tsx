@@ -67,7 +67,7 @@ function ProductPanel({ id, link }: { id: Product; link: string }) {
   return (
     <div className="grid h-full grid-rows-[auto_1fr] gap-8 pt-6 pl-5 sm:pt-9 sm:pl-9 lg:grid-cols-[.9fr_1.1fr] lg:grid-rows-1 lg:gap-14 lg:pt-12 lg:pl-12 xl:pt-16 xl:pl-16">
       <div className="self-center pr-5 sm:pr-9 lg:pr-0 lg:pb-12 xl:pb-16">
-        <h4 className="text-2xl font-medium tracking-tight text-balance xl:text-3xl">{headline}</h4>
+        <h4 className="text-lg font-medium tracking-tight text-balance sm:text-2xl xl:text-3xl">{headline}</h4>
         <p className="mt-3 max-w-[48ch] text-sm leading-relaxed text-pretty text-zinc-300 sm:text-base 2xl:text-lg">{detail}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-4 min-[360px]:flex-nowrap sm:gap-x-5">
           <Link href={link} className="inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap hover:underline sm:gap-2 focus-visible:outline-2 focus-visible:outline-sky-300">
@@ -111,7 +111,7 @@ export default function EnterpriseLifecycle() {
 
   return (
     <div ref={showcase} data-running={visible} className={`${styles.showcase} mx-auto max-w-[1360px]`}>
-      <h3 className="text-center text-2xl font-medium tracking-tight sm:text-3xl xl:text-4xl 2xl:text-[40px]">AI across the SDLC</h3>
+      <h3 className="text-center text-[22px] font-medium tracking-tight sm:text-3xl xl:text-4xl 2xl:text-[40px]">AI across the SDLC</h3>
       <fieldset className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-x-8 lg:mt-12 lg:gap-x-12">
         <legend className="sr-only">Choose a product</legend>
         {products.map((item, position) => (
@@ -127,7 +127,7 @@ export default function EnterpriseLifecycle() {
               }}
               onClick={() => setPicks(count => count + 1)}
             />
-            <span translate="no" className="flex items-center gap-2 py-3 text-sm font-medium text-zinc-400 transition-colors peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-sky-300 hover:text-white sm:text-base xl:text-xl">
+            <span translate="no" className="flex items-center gap-2 py-3 text-[13px] font-medium text-zinc-400 transition-colors peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-sky-300 hover:text-white sm:text-base xl:text-xl">
               <Image src={item.logo} width={64} height={64} alt="" className={`object-contain ${marks[item.id]}`} />
               {lifecycle[item.id].title}
             </span>
