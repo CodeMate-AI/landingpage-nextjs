@@ -237,7 +237,10 @@ export default function ToolboxSection() {
                       scale: isHovered ? 1.08 : 1,
                     }}
                     transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="relative left-0 h-[258px] w-[458px] rounded-tl-[6px] overflow-hidden origin-bottom-left"
+                    // A centered preview narrows with the card, so object-cover trims both sides evenly instead of only the right
+                    className={`relative left-0 h-[258px] rounded-tl-[6px] overflow-hidden ${
+                      product.previewCentered ? 'w-full max-w-[458px] origin-bottom' : 'w-[458px] origin-bottom-left'
+                    }`}
                   >
                     <Image
                       src={product.previewImage}
@@ -246,7 +249,9 @@ export default function ToolboxSection() {
                       height={258}
                       quality={95}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 916px"
-                      className="h-full w-full object-cover object-top-left rounded-tl-[6px]"
+                      className={`h-full w-full object-cover rounded-tl-[6px] ${
+                        product.previewCentered ? 'object-top' : 'object-top-left'
+                      }`}
                     />
                   </motion.div>
                 </div>

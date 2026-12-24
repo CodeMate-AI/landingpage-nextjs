@@ -7,6 +7,7 @@ export interface ToolboxProduct {
   description: string;
   logo: string;
   previewImage: string;
+  previewCentered?: boolean; // Keeps the middle of the image in view when the card is narrower than the image
   link: string;
   isExternal: boolean;
 }
@@ -31,7 +32,8 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Turns deep research and feasibility into production-ready code through AI-driven intelligence.',
       logo: '/logos/brand/codemate-work-logo.png',
-      previewImage: '/work/work-preview-toolbox.png',
+      previewImage: '/work/work-home-graphs.webp',
+      previewCentered: true,
       link: 'https://app.codemate.ai/work',
       isExternal: true,
     },
@@ -41,7 +43,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Turns prompts and Figma designs into deployable apps instantly with full design mode support.',
       logo: '/logos/brand/codemate-build-logo.png',
-      previewImage: '/build/build-preview-toolbox.png',
+      previewImage: '/build/build-prompt-to-site.webp',
       link: 'http://build.codemate.ai/',
       isExternal: true,
     },
@@ -51,7 +53,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'End-to-end AI coding agent for writing, securing, and quality-gating code directly in your IDE.',
       logo: '/logos/brand/codemate-cora-logo.png',
-      previewImage: '/cora/cora-preview-toolbox.png',
+      previewImage: '/cora/cora-in-your-ide.webp',
       link: '/download',
       isExternal: false,
     },
@@ -61,7 +63,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Run code and scripts instantly through an AI-powered command-line interface directly in your terminal.',
       logo: '/logos/brand/codemate-cora-logo.png',
-      previewImage: '/cora-cli/cora-cli-preview-toolbox.png',
+      previewImage: '/cora-cli/cora-cli-goals.webp',
       link: '/download',
       isExternal: false,
     },
@@ -71,7 +73,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Automates code reviews and security analysis across GitHub, GitLab, Bitbucket, and Azure DevOps.',
       logo: '/logos/brand/codemate-pr-review-logo.svg',
-      previewImage: '/pr-review/pr-review-preview-toolbox.png',
+      previewImage: '/pr-review/pr-toolbox.webp',
       link: 'https://github.com/apps/codemate-ai-pr-review-agent',
       isExternal: true,
     },
