@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { DEVBOX_DATA } from '@/data/landingData';
 import { SEQUENCE } from '@/lib/devbox-film';
+// Shared section padding keeps the gap between home page sections uniform
+import { SECTION_PY } from '@/lib/section-spacing';
 
 // Still of the ZGX Nano with the CodeMate AI logo on the lid; a new file name, since /devbox/* is cached as immutable
 const TEASER_IMAGE = '/devbox/teaser/zgx-nano-codemate.webp';
@@ -29,7 +31,7 @@ export default function DevBoxTeaser() {
 
   return (
     <section
-      className="relative w-full bg-[#050505] overflow-hidden py-12 px-4 sm:py-16 sm:px-8 md:py-20 md:px-10 lg:py-24 lg:px-12 xl:py-[120px] xl:px-[90px]"
+      className={`relative w-full bg-[#050505] overflow-hidden ${SECTION_PY} px-4 sm:px-8 md:px-10 lg:px-12 xl:px-[90px]`}
       aria-labelledby="devbox-teaser-title"
     >
       {/* Phones and tablets read top to bottom: heading, photo, specs, button. From lg the photo takes the right column and the
@@ -41,7 +43,7 @@ export default function DevBoxTeaser() {
           </span>
           <h2
             id="devbox-teaser-title"
-            className="mt-3 lg:text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-[44px] lg:leading-[1.1] xl:text-[48px] 2xl:text-[56px]" // Sized to the half-width column so it sets as two lines, "One box. A whole" over "AI Co-Worker."
+            className="mt-3 lg:text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-[min(3.2vw,56px)] lg:leading-[1.1]" // From lg the size tracks the viewport (capped at 56px) because the half-width column does, so "One box. A complete" always fits on one line over "AI Co-Worker."
             style={MONTSERRAT}
           >
             {/* Same headline as the film's opening view, so the click lands where the teaser left off */}

@@ -8,6 +8,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { FaGithub, FaBitbucket, FaGitlab } from 'react-icons/fa6';
 import { VscAzureDevops } from 'react-icons/vsc';
 import { scrollCarouselByCard } from '@/lib/carousel';
+// Shared section padding keeps the gap between home page sections uniform
+import { SECTION_PY } from '@/lib/section-spacing';
 import { TOOLBOX_DATA, ToolboxProduct } from '@/data/landingData';
 
 // Normalized optical scales for toolbox card logos to ensure uniform visual mass
@@ -63,7 +65,7 @@ export default function ToolboxSection() {
   };
 
   return (
-    <section className="relative w-full bg-[#0C0C0E] flex flex-col items-center box-border py-12 px-4 sm:py-16 md:py-20 sm:px-8 md:px-10 lg:py-24 lg:px-12 xl:py-[120px] xl:px-[90px] gap-6 sm:gap-8 md:gap-10 xl:gap-[60px] overflow-hidden">
+    <section className={`relative w-full bg-[#0C0C0E] flex flex-col items-center box-border ${SECTION_PY} px-4 sm:px-8 md:px-10 lg:px-12 xl:px-[90px] gap-6 sm:gap-8 md:gap-10 xl:gap-[60px] overflow-hidden`}>
       {/* Section Header: Left-aligned with Right-aligned Navigation Controls */}
       <div className="w-full max-w-[1740px] flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2.5 sm:gap-6 lg:gap-8 pb-1 xl:pb-0">
           <div className="flex flex-col items-start text-left max-w-[956px]">
@@ -235,7 +237,10 @@ export default function ToolboxSection() {
                       scale: isHovered ? 1.08 : 1,
                     }}
                     transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="relative left-0 h-[258px] w-[458px] rounded-tl-[6px] overflow-hidden origin-bottom-left"
+                    // A centered preview narrows with the card, so object-cover trims both sides evenly instead of only the right
+                    className={`relative left-0 h-[258px] rounded-tl-[6px] overflow-hidden ${
+                      product.previewCentered ? 'w-full max-w-[458px] origin-bottom' : 'w-[458px] origin-bottom-left'
+                    }`}
                   >
                     <Image
                       src={product.previewImage}
@@ -244,7 +249,9 @@ export default function ToolboxSection() {
                       height={258}
                       quality={95}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 916px"
-                      className="h-full w-full object-cover object-top-left rounded-tl-[6px]"
+                      className={`h-full w-full object-cover rounded-tl-[6px] ${
+                        product.previewCentered ? 'object-top' : 'object-top-left'
+                      }`}
                     />
                   </motion.div>
                 </div>

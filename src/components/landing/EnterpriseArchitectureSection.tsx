@@ -1,109 +1,121 @@
 'use client';
 
-import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ENTERPRISE_ARCHITECTURE_DATA } from '@/data/landingData';
+import { SECTION_PY } from '@/lib/section-spacing';
+import EnterpriseLifecycle from './EnterpriseLifecycle';
+import AgentPortrait from './AgentPortrait';
+
+const { capabilities, deployments } = ENTERPRISE_ARCHITECTURE_DATA;
+const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300';
+// On phones the section steps down 30, 22, 18, 16px, so its titles match the other sections and leave room for the text
+const heading = 'text-[22px] font-medium tracking-tight text-balance sm:text-4xl xl:text-5xl leading-[1.15]';
+
+function EnterpriseHorizon() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none relative -z-10 mx-auto h-[clamp(175px,24vw,440px)]">
+      <div className="absolute top-0 left-1/2 aspect-[2] w-[145vw] max-w-[2200px] -translate-x-1/2 sm:w-screen [mask-image:linear-gradient(transparent,black_12%,black_27%,transparent_59%)]">
+        {/* Adapted night map: Solar System Scope, CC BY 4.0. Attribution embedded in the WebP. */}
+        <Image src="/hp/enterprise-earth.webp" alt="" fill unoptimized />
+        <svg viewBox="0 0 1000 500" className="absolute inset-0 size-full motion-reduce:hidden" fill="none">
+          {['M173 148 Q349 26 531 137', 'M531 137 Q637 60 715 210', 'M308 181 Q432 82 531 137'].map((d, index) => (
+            <motion.path
+              key={d}
+              d={d}
+              stroke="#90d5ff"
+              strokeOpacity=".65"
+              strokeWidth=".8"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.4, delay: index * 0.25 }}
+            />
+          ))}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function Orchestration() {
+  return (
+    <section aria-labelledby="orchestration-heading" className="relative mx-auto max-w-[1360px] py-6 sm:py-10 lg:grid lg:grid-cols-[1fr_26%] lg:items-center lg:gap-10 xl:gap-16">
+      <div>
+        {/* Below desktop the robot sits beside the title, so the row keeps its height and the list never runs under it */}
+        <h3 id="orchestration-heading" className={`${heading} scroll-mt-28 max-lg:flex max-lg:min-h-16 max-lg:w-[72%] max-lg:items-center`}>
+          Enterprise AI orchestration
+        </h3>
+        <dl className="mt-8 grid gap-x-10 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-9 xl:gap-x-16">
+          {capabilities.map(({ title, detail }) => (
+            <div key={title} className="border-t border-white/15 pt-4 sm:pt-5">
+              <dt className="text-base font-medium tracking-tight sm:text-xl xl:text-[22px]">{title}</dt>
+              <dd className="mt-2 max-w-[42ch] text-sm leading-relaxed text-pretty text-zinc-400 sm:text-base">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="absolute top-3 right-0 w-24 opacity-60 sm:top-2 sm:w-32 lg:static lg:mt-10 lg:w-full lg:opacity-70">
+        <AgentPortrait />
+      </div>
+    </section>
+  );
+}
+
+function DeploymentOptions() {
+  return (
+    <section
+      id="deployment"
+      aria-labelledby="deployment-heading"
+      className="mx-auto grid max-w-[1360px] scroll-mt-28 items-start gap-y-7 pt-6 sm:pt-8 lg:grid-cols-[42%_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-[6%] lg:content-center"
+    >
+      <div>
+        <h3 id="deployment-heading" className="text-[22px] leading-[1.15] font-medium tracking-tight sm:text-4xl lg:text-[min(3.25vw,2.875rem)]">Models &amp; deployment</h3>
+        <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-pretty text-zinc-300 lg:max-w-[40ch] xl:text-lg">
+          Use your own model or fine-tune one for your codebase. Decide which workloads stay inside your network.
+        </p>
+      </div>
+      <dl className="divide-y divide-white/15 border-y border-white/15 lg:col-start-2 lg:row-span-2">
+        {deployments.map(({ title, detail }) => (
+          <div key={title} className="grid gap-1.5 py-5 sm:grid-cols-[minmax(9rem,1fr)_2.4fr] sm:items-baseline sm:gap-6 sm:py-6">
+            <dt className="text-base font-medium tracking-tight sm:text-lg xl:text-xl">{title}</dt>
+            <dd className="text-sm leading-relaxed text-pretty text-zinc-400 sm:text-base">{detail}</dd>
+          </div>
+        ))}
+      </dl>
+      <Link href="/contact" className={`group inline-flex h-12 items-center gap-3 justify-self-start rounded-md bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 ${focus}`}>
+        Discuss deployment <ArrowUpRight size={17} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+      </Link>
+    </section>
+  );
+}
 
 export default function EnterpriseArchitectureSection() {
   return (
-    <section
-      aria-label="Enterprise Architecture and Acceleration Showcase"
-      className="relative w-full bg-[#000000] text-white flex flex-col items-center box-border overflow-hidden pt-10 sm:pt-14 lg:pt-20 2xl:pt-[140px] pb-10 sm:pb-14 lg:pb-20 2xl:pb-[140px] px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-[90px] gap-8 sm:gap-10 lg:gap-[48px] 2xl:gap-[60px] isolate"
-    >
-      {/* ========================================================================= */}
-      {/* Background: Half Glowing Portal Orb Dome (Desktop only, hidden on mobile/iPad) */}
-      {/* ========================================================================= */}
-      <div className="hidden xl:flex absolute inset-x-0 top-0 justify-center items-start pointer-events-none z-0 overflow-hidden select-none">
-        <img
-          src={ENTERPRISE_ARCHITECTURE_DATA.backgroundImage}
-          alt=""
-          aria-hidden="true"
-          className="w-full max-w-[1700px] h-auto object-contain object-top opacity-90 mix-blend-screen translate-y-[105px] pointer-events-none select-none"
-        />
-      </div>
+    <section id="enterprise" aria-labelledby="enterprise-heading" className={`isolate scroll-mt-10 overflow-hidden bg-black px-4 text-white sm:px-8 md:scroll-mt-4 lg:scroll-mt-0 2xl:px-[90px] ${SECTION_PY}`}>
+      <div className="mx-auto max-w-[1740px] space-y-6 sm:space-y-8 xl:space-y-12">
+        <div>
+          <header className="flex flex-col items-center text-center">
+            <h2 id="enterprise-heading" className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[44px] md:text-5xl lg:text-[54px] 2xl:text-[64px]">
+              <span translate="no">CodeMate</span> for{' '}
+              <span className="bg-linear-to-b from-[#00BFFF] to-[#1E90FF] bg-clip-text text-transparent">Enterprise</span>
+            </h2>
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-balance text-zinc-300 sm:text-lg lg:text-xl 2xl:text-2xl">
+              Give every team AI agents that understand your codebase, follow your review rules and run on your infrastructure.
+            </p>
+            <Link href="/contact" className={`group mt-7 inline-flex h-12 items-center gap-3 rounded-md bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-zinc-200 lg:text-base ${focus}`}>
+              Talk to sales <ArrowRight size={18} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </header>
+          <EnterpriseHorizon />
+          <EnterpriseLifecycle />
+        </div>
 
-      {/* ========================================================================= */}
-      {/* Headline: From Legacy Systems to Next-Gen Apps                            */}
-      {/* ========================================================================= */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55 }}
-        className="z-10 w-full max-w-[1740px] flex flex-col items-start lg:items-center text-left lg:text-center"
-      >
-        <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-[54px] lg:leading-[76px] font-medium text-white tracking-tight text-left lg:text-center max-w-[1362px]">
-          <span className="block lg:inline">{ENTERPRISE_ARCHITECTURE_DATA.titlePrefixPart1}</span>{' '}
-          <span className="block lg:inline">{ENTERPRISE_ARCHITECTURE_DATA.titlePrefixPart2}</span>
-          <br className="hidden lg:inline" />
-          <span className="mt-1 lg:mt-0 block lg:inline-block">
-            <span className="block lg:inline">
-              <span translate="no">CodeMate AI</span> Accelerates
-            </span>{' '}
-            <span className="bg-linear-to-b from-[#00BFFF] to-[#1E90FF] bg-clip-text text-transparent font-semibold block lg:inline">
-              {ENTERPRISE_ARCHITECTURE_DATA.titleHighlight}
-            </span>
-          </span>
-        </h2>
-      </motion.div>
+        <Orchestration />
 
-      {/* ========================================================================= */}
-      {/* Architecture Glassmorphism Rows                                           */}
-      {/* ========================================================================= */}
-      <div className="w-full max-w-[1740px] flex flex-col gap-6 sm:gap-7 lg:gap-[24px] z-10">
-        {ENTERPRISE_ARCHITECTURE_DATA.groups.map((group, groupIdx) => {
-          const gridColsClass =
-            group.columns === 3
-              ? 'sm:grid-cols-3'
-              : 'sm:grid-cols-2';
-
-          const blurClass =
-            group.columns === 5
-              ? 'lg:backdrop-blur-[10.5px]'
-              : group.columns === 3
-              ? 'lg:backdrop-blur-[17px]'
-              : 'lg:backdrop-blur-md';
-
-          return (
-            <motion.div
-              key={group.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.1 * groupIdx }}
-              className="w-full flex flex-col items-start gap-2.5 sm:gap-3 lg:gap-[16px]"
-            >
-              {/* Category Header */}
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00BFFF] shadow-[0_0_8px_rgba(0,191,255,0.8)]" />
-                <h3 className="font-(family-name:--font-inter) text-white/80 font-medium text-sm sm:text-base lg:text-[18px] lg:leading-[18px] tracking-normal">
-                  {group.category}
-                </h3>
-              </div>
-
-              {/* Glassmorphic Container (Cards on mobile/tablet, row on desktop) */}
-              <div
-                className={`w-full grid grid-cols-1 ${gridColsClass} lg:flex lg:flex-row gap-2.5 sm:gap-3 lg:gap-0 lg:border-[0.5px] lg:border-white/20 lg:rounded-[4px] lg:overflow-hidden lg:bg-[rgba(20,20,22,0.4)] lg:shadow-[0_4px_30px_rgba(0,0,0,0.5)] ${blurClass}`}
-              >
-                {group.items.map((item) => (
-                  <div
-                    key={item.id}
-                    className={`flex flex-col justify-start items-start p-4 sm:p-4.5 lg:px-3.5 xl:px-4 2xl:px-5 lg:pt-3.5 xl:pt-4 2xl:pt-4.5 lg:pb-3 min-h-[82px] sm:min-h-[92px] lg:h-[135px] xl:h-[145px] gap-1.5 sm:gap-2 rounded-xl lg:rounded-none border border-white/10 lg:border-0 lg:border-r lg:border-white/20 lg:last:border-r-0 bg-[rgba(20,20,22,0.55)] lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none shadow-[0_4px_20px_rgba(0,0,0,0.35)] lg:shadow-none transition-all duration-300 hover:border-cyan-500/30 lg:hover:border-r-white/20 hover:bg-white/6 group flex-1 lg:flex-auto min-w-0 ${
-                      group.columns === 5 ? 'last:sm:col-span-2 last:lg:col-span-1' : ''
-                    }`}
-                  >
-                    <h4 className="text-white font-semibold text-base sm:text-lg lg:text-[15px] xl:text-[17px] 2xl:text-[19px] lg:leading-[22px] xl:leading-[24px] 2xl:leading-[26px] tracking-tight group-hover:text-white transition-colors lg:whitespace-nowrap">
-                      {item.title}
-                    </h4>
-                    <p className="text-white/70 font-normal text-xs sm:text-sm lg:text-[11px] xl:text-[11.5px] 2xl:text-[13px] leading-relaxed lg:leading-[16px] xl:leading-[18px] 2xl:leading-[20px] tracking-tight lg:whitespace-nowrap group-hover:text-white/85 transition-colors">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          );
-        })}
+        <DeploymentOptions />
       </div>
     </section>
   );

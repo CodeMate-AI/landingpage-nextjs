@@ -7,6 +7,7 @@ export interface ToolboxProduct {
   description: string;
   logo: string;
   previewImage: string;
+  previewCentered?: boolean; // Keeps the middle of the image in view when the card is narrower than the image
   link: string;
   isExternal: boolean;
 }
@@ -31,7 +32,8 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Turns deep research and feasibility into production-ready code through AI-driven intelligence.',
       logo: '/logos/brand/codemate-work-logo.png',
-      previewImage: '/work/work-preview-toolbox.png',
+      previewImage: '/work/work-home-graphs.webp',
+      previewCentered: true,
       link: 'https://app.codemate.ai/work',
       isExternal: true,
     },
@@ -41,7 +43,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Turns prompts and Figma designs into deployable apps instantly with full design mode support.',
       logo: '/logos/brand/codemate-build-logo.png',
-      previewImage: '/build/build-preview-toolbox.png',
+      previewImage: '/build/build-prompt-to-site.webp',
       link: 'http://build.codemate.ai/',
       isExternal: true,
     },
@@ -51,7 +53,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'End-to-end AI coding agent for writing, securing, and quality-gating code directly in your IDE.',
       logo: '/logos/brand/codemate-cora-logo.png',
-      previewImage: '/cora/cora-preview-toolbox.png',
+      previewImage: '/cora/cora-in-your-ide.webp',
       link: '/download',
       isExternal: false,
     },
@@ -61,7 +63,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Run code and scripts instantly through an AI-powered command-line interface directly in your terminal.',
       logo: '/logos/brand/codemate-cora-logo.png',
-      previewImage: '/cora-cli/cora-cli-preview-toolbox.png',
+      previewImage: '/cora-cli/cora-cli-goals.webp',
       link: '/download',
       isExternal: false,
     },
@@ -71,7 +73,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Automates code reviews and security analysis across GitHub, GitLab, Bitbucket, and Azure DevOps.',
       logo: '/logos/brand/codemate-pr-review-logo.svg',
-      previewImage: '/pr-review/pr-review-preview-toolbox.png',
+      previewImage: '/pr-review/pr-toolbox.webp',
       link: 'https://github.com/apps/codemate-ai-pr-review-agent',
       isExternal: true,
     },
@@ -157,45 +159,58 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
       description:
         'Turn ideas, requirements, and scattered information into clear, actionable plans for software development.',
       cards: [
+        // Ordered to highlight the updated Work views first, served as lossless WebP for faster loading
         {
           id: 'work-1',
-          title: 'Rules & Context',
+          title: 'Usage & Activity',
           description:
-            'Define instructions, attach files, and reference remote resources to guide how Work handles tasks.',
-          image: '/work/work-rules-context.png',
-          figure: 'rulebook',
+            'Monitor requests, token usage, and activity trends right from your Work home screen.',
+          image: '/work/work-usage-activity.webp',
         },
         {
           id: 'work-2',
           title: 'MCP Connectors',
           description:
             'Connect external services through MCP to bring relevant information and workflows into Work.',
-          image: '/work/work-connected-tools.png',
+          image: '/work/work-connected-tools.webp',
           figure: 'connectors',
         },
         {
           id: 'work-3',
-          title: 'Research & Explore',
+          title: 'Rules & Context',
           description:
-            'Investigate ideas, explore possibilities, and gather the context you need before making decisions.',
-          image: '/work/work-research-explore.png',
-          figure: 'lens',
+            'Define instructions, attach files, and reference remote resources to guide how Work handles tasks.',
+          image: '/work/work-rules-context.webp',
+          figure: 'rulebook',
         },
         {
           id: 'work-4',
           title: 'Resources & Knowledge Base',
           description:
             'Organize files, documents, and project resources in one searchable workspace.',
-          image: '/work/work-resources-knowledge.png',
+          image: '/work/work-resources-knowledge.webp',
           figure: 'library',
         },
         {
           id: 'work-5',
-          title: 'Requirements to Plans',
+          title: 'Incognito Mode',
           description:
-            'Structure requirements into clear scopes, deliverables, and actionable next steps.',
-          image: '/work/work-requirements-to-plans.png',
-          figure: 'plan',
+            'Start private chats that stay out of your history, search, and saved documents.',
+          image: '/work/work-incognito-mode.webp',
+        },
+        {
+          id: 'work-6',
+          title: 'Projects',
+          description:
+            'Group related chats, files, and context into dedicated projects you can revisit anytime.',
+          image: '/work/work-projects.webp',
+        },
+        {
+          id: 'work-7',
+          title: 'Preferences',
+          description:
+            'Customize default instructions, nickname, and home screen charts to fit how you work.',
+          image: '/work/work-preferences.webp',
         },
       ],
     },
@@ -207,38 +222,80 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
       description:
         'Turn natural-language prompts and visual designs into functional applications, faster.',
       cards: [
+        // Ordered along the end-to-end Build workflow, served as lossless 16:9 WebP
         {
           id: 'build-1',
-          title: 'Prototype Mode',
+          title: 'Build Home',
           description:
-            'Describe what you want to build and turn your idea into a functional application.',
-          image: '/build/build-prompt-to-app.png',
-          figure: 'prompt-to-app',
+            'Start from a prompt or template and jump straight back into your recent projects.',
+          image: '/build/build-home.webp',
         },
         {
           id: 'build-2',
-          title: 'Figma to Prototype',
-          description:
-            'Translate visual designs into working interfaces and code.',
-          image: '/build/build-figma-to-code.png',
-          figure: 'design-to-code',
-        },
-        {
-          id: 'build-3',
           title: 'Design Mode',
           description:
-            'Explore and refine interface ideas while shaping the experience you want to build.',
-          image: '/build/build-design-mode.png',
+            'Edit elements, refine layouts, and prompt targeted changes directly on the interactive canvas.',
+          image: '/build/build-design-mode.webp',
           figure: 'design-mode',
         },
         {
-          id: 'build-4',
-          title: 'Artifact Mode',
+          id: 'build-3',
+          title: 'Prototype Mode',
           description:
-            'Generate animated explainers, diagrams, and interactive presentations effortlessly from a single prompt.',
-          image: '/build/build-artifact-mode.png',
-          imageFit: 'fill',
-          figure: 'artifact-mode',
+            'Turn your screens into interactive prototypes right from the side panel, ready to test and export.',
+          image: '/build/build-prototype-mode.webp',
+          figure: 'prompt-to-app',
+        },
+        {
+          id: 'build-4',
+          title: 'Figma to Prototype',
+          description:
+            'Import a Figma frame or file URL and translate visual designs into working interfaces.',
+          image: '/build/build-figma-to-prototype.webp',
+          figure: 'design-to-code',
+        },
+        {
+          id: 'build-5',
+          title: 'Play Mode',
+          description:
+            'Preview your designs full-screen and test interactions across desktop, tablet, and mobile views.',
+          image: '/build/build-play-mode.webp',
+        },
+        {
+          id: 'build-6',
+          title: 'Share & Publish',
+          description:
+            'Share a link, open the live site, download source files, or publish updates in one click.',
+          image: '/build/build-share-publish.webp',
+        },
+        // Visual rules card sits alongside Skills in the Build workflow
+        {
+          id: 'build-7',
+          title: 'Design Systems',
+          description:
+            'Keep one source of truth for colors, typography, spacing, components, and motion across generated screens.',
+          image: '/build/build-design-systems.webp',
+        },
+        {
+          id: 'build-8',
+          title: 'Skills',
+          description:
+            'Apply reusable design and prototyping instructions, or add custom skills for Build.',
+          image: '/build/build-skills.webp',
+        },
+        {
+          id: 'build-9',
+          title: 'My Projects',
+          description:
+            'Browse, search, and filter all your Design, App, and Figma builds in one workspace.',
+          image: '/build/build-my-projects.webp',
+        },
+        {
+          id: 'build-10',
+          title: 'Community Showcase',
+          description:
+            'Explore, search, and get inspired by builds published by the CodeMate community.',
+          image: '/build/build-community-showcase.webp',
         },
       ],
     },
@@ -251,44 +308,95 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
         'Work with an AI coding agent that understands your codebase and helps you implement, debug, and improve software.',
       cards: [
         {
-          id: 'cora-1',
-          title: 'Codebase Understanding',
+          id: 'cora-15',
+          title: 'Cora in Your IDE',
           description:
-            'Work with code in context, using relationships between files and your existing project knowledge.',
-          image: '/cora/cora-codebase-understanding.png',
-          figure: 'depgraph',
+            'Keep Cora open beside your code and move from a question to a change without leaving the editor.',
+          image: '/cora/cora-in-your-ide.webp',
         },
         {
-          id: 'cora-2',
-          title: 'Agentic Coding',
+          id: 'cora-7',
+          title: 'Modes for Every Task',
           description:
-            'Delegate coding tasks to an AI agent that can help implement changes across your project.',
-          image: '/cora/cora-agentic-coding.png',
-          figure: 'agent',
+            'Ask questions, plan a change, write code or review it. Switch modes from the message box.',
+          image: '/cora/cora-modes.webp',
         },
         {
-          id: 'cora-3',
-          title: 'Debug & Fix',
+          id: 'cora-8',
+          title: 'Choose Your Models',
           description:
-            'Identify syntax, logical, and runtime issues, understand their causes, and work toward targeted fixes.',
-          image: '/cora/cora-debug-fix.png',
-          figure: 'debug',
+            'Pick one model for the main task and another for its subtasks, right from the message box.',
+          image: '/cora/cora-models.webp',
         },
         {
-          id: 'cora-4',
-          title: 'Refactor & Optimize',
+          id: 'cora-16',
+          title: 'Memory & Context',
           description:
-            'Improve code quality, readability, and efficiency with context-aware suggestions.',
-          image: '/cora/cora-refactor-optimize.png',
-          figure: 'refactor',
+            'Type @ to point Cora at files, terminals, Git, past chats and MCP tools, or recall what it remembers.',
+          image: '/cora/cora-context-memory.webp',
         },
         {
-          id: 'cora-5',
-          title: 'Test Generation',
+          id: 'cora-17',
+          title: 'Slash Commands',
           description:
-            'Generate unit tests for your code and inspect results to validate implementation behavior.',
-          image: '/cora/cora-test-generation.png',
-          figure: 'tests',
+            'Type / to manage permissions, MCP servers, rules, workflows and skills, or check your chat status.',
+          image: '/cora/cora-slash-commands.webp',
+        },
+        {
+          id: 'cora-9',
+          title: 'Skills',
+          description:
+            'Add your own skills, such as accessibility audits or responsive polish, and turn each one on or off.',
+          image: '/cora/cora-skills.webp',
+        },
+        {
+          id: 'cora-10',
+          title: 'Rules',
+          description:
+            'Add your own instructions for one project or for all your work, and Cora follows them as it codes.',
+          image: '/cora/cora-rules.webp',
+        },
+        {
+          id: 'cora-11',
+          title: 'Workflows',
+          description:
+            'Save your own steps for common tasks, such as bug fixes and UI reviews, and reuse them whenever you need.',
+          image: '/cora/cora-workflows.webp',
+        },
+        {
+          id: 'cora-12',
+          title: 'MCP Servers',
+          description:
+            'Connect GitHub, Google Docs, your file system and other tools, so Cora can work with them from your IDE.',
+          image: '/cora/cora-mcp-servers.webp',
+        },
+        {
+          id: 'cora-18',
+          title: 'Approvals',
+          description:
+            'Decide what Cora can do without asking, from reading files to running commands and using MCP tools.',
+          image: '/cora/cora-approvals.webp',
+        },
+        {
+          id: 'cora-13',
+          title: 'Chat History & Forks',
+          description:
+            'Search past chats by project and month, fork a conversation to try another direction and clear old ones.',
+          image: '/cora/cora-chat-history.webp',
+        },
+        {
+          id: 'cora-14',
+          title: 'Usage & Activity',
+          description:
+            'See your token usage over the last 30 days, your daily average and your most active days.',
+          image: '/cora/cora-usage-activity.webp',
+        },
+        {
+          id: 'cora-19',
+          title: 'Appearance',
+          description:
+            'Make the chat your own with wallpapers, a compact or expanded message box and in-chat todos.',
+          image: '/cora/cora-appearance.webp',
         },
         {
           id: 'cora-6',
@@ -309,44 +417,67 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
         'Use natural language to work with your terminal, troubleshoot errors, and improve code without leaving the command line.',
       cards: [
         {
-          id: 'cli-1',
-          title: 'Natural Language Commands',
+          id: 'cli-14',
+          title: 'Cora in Your Terminal',
           description:
-            'Describe what you want to do and get executable terminal commands without memorizing syntax.',
-          image: '/cora-cli/cora-cli-natural-language-commands.png',
-          figure: 'nlcmd',
+            'Run Cora in PowerShell, Bash or Command Prompt, and ask for what you need in plain language.',
+          image: '/cora-cli/cora-cli-terminal.webp',
         },
         {
-          id: 'cli-2',
-          title: 'Debug from the Terminal',
+          id: 'cli-7',
+          title: 'Slash Commands',
           description:
-            'Investigate errors and get AI-assisted guidance to help diagnose and resolve issues.',
-          image: '/cora-cli/cora-cli-debug-terminal.png',
-          figure: 'termdebug',
+            'Type / to review changes, rewind to an earlier prompt, fork a conversation or start a new one.',
+          image: '/cora-cli/cora-cli-slash-commands.webp',
         },
         {
-          id: 'cli-3',
-          title: 'Review & Improve Code',
+          id: 'cli-8',
+          title: 'Choose Your Models',
           description:
-            'Get code-review feedback and optimization suggestions from your command-line workflow.',
-          image: '/cora-cli/cora-cli-review-improve.png',
-          figure: 'review',
+            'Pick one model for the main work and another for subtasks, and set how much effort each puts in.',
+          image: '/cora-cli/cora-cli-models.webp',
         },
         {
-          id: 'cli-4',
-          title: 'Process Monitoring',
+          id: 'cli-6',
+          title: 'Work Toward a Goal',
           description:
-            'Monitor development processes and get suggestions based on errors printed to the console.',
-          image: '/cora-cli/cora-cli-process-monitoring.png',
-          figure: 'monitor',
+            'Set a goal and Cora plans, runs commands and edits code over several turns until it is met.',
+          image: '/cora-cli/cora-cli-goals.webp',
         },
         {
-          id: 'cli-5',
-          title: 'Work in Your Existing Shell',
+          id: 'cli-9',
+          title: 'MCP Servers',
           description:
-            'Access AI-assisted development from familiar terminal environments, including Bash, PowerShell, and Command Prompt.',
-          image: '/cora-cli/cora-cli-existing-shell.png',
-          figure: 'shells',
+            'Connect GitHub, Google Docs, your file system and other tools, and manage them from the terminal.',
+          image: '/cora-cli/cora-cli-mcp-servers.webp',
+        },
+        {
+          id: 'cli-10',
+          title: 'Skills',
+          description:
+            'Add your own skills and call them by name, for one project or for everything you work on.',
+          image: '/cora-cli/cora-cli-skills.webp',
+        },
+        {
+          id: 'cli-11',
+          title: 'Rules',
+          description:
+            'Add your own standing instructions for Cora to follow every turn, and switch any of them on or off.',
+          image: '/cora-cli/cora-cli-rules.webp',
+        },
+        {
+          id: 'cli-12',
+          title: 'Workflows',
+          description:
+            'Save your own procedures, such as a UI review or a mobile layout check, and run them by name.',
+          image: '/cora-cli/cora-cli-workflows.webp',
+        },
+        {
+          id: 'cli-13',
+          title: 'Keyboard Shortcuts',
+          description:
+            'Switch modes, paste an image, rewind or start a new session without leaving the keyboard.',
+          image: '/cora-cli/cora-cli-shortcuts.webp',
         },
       ],
     },
@@ -410,7 +541,7 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
           title: 'Automated PR Reviews',
           description:
             'Analyze pull requests and surface potential issues with structured, actionable feedback.',
-          image: '/pr-review/pr-automated-reviews.png',
+          image: '/pr-review/pr-automated-reviews.webp',
           figure: 'prreview',
         },
         {
@@ -418,7 +549,7 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
           title: 'Security & Quality Checks',
           description:
             'Identify potential security concerns, code smells, complexity, and maintainability issues.',
-          image: '/pr-review/pr-security-quality.png',
+          image: '/pr-review/pr-security-quality.webp',
           figure: 'prshield',
         },
         {
@@ -426,7 +557,7 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
           title: 'Actionable Improvements',
           description:
             'Get AI-generated suggestions to improve readability, performance, and coding practices.',
-          image: '/pr-review/pr-actionable-improvements.png',
+          image: '/pr-review/pr-actionable-improvements.webp',
           figure: 'prsuggest',
         },
         {
@@ -434,7 +565,7 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
           title: 'PR Documentation',
           description:
             'Generate pull request descriptions, code walkthroughs, labels, and changelog updates.',
-          image: '/pr-review/pr-documentation.png',
+          image: '/pr-review/pr-documentation.webp',
           figure: 'prdocs',
         },
       ],
@@ -546,120 +677,76 @@ export const SOCIAL_PROOF_DATA: SocialProofSectionData = {
   ],
 };
 
-export interface EnterpriseArchitectureItem {
-  id: string;
-  title: string;
-  subtitle: string;
-}
-
-export interface EnterpriseArchitectureGroup {
-  id: string;
-  category: string;
-  columns: number;
-  items: EnterpriseArchitectureItem[];
-}
-
-export interface EnterpriseArchitectureSectionData {
-  titlePrefix: string;
-  titlePrefixPart1: string;
-  titlePrefixPart2: string;
-  titleAccent: string;
-  titleHighlight: string;
-  backgroundImage: string;
-  groups: EnterpriseArchitectureGroup[];
-}
-
-export const ENTERPRISE_ARCHITECTURE_DATA: EnterpriseArchitectureSectionData = {
-  titlePrefix: 'From Legacy Systems to Next-Gen Apps',
-  titlePrefixPart1: 'From Legacy Systems to',
-  titlePrefixPart2: 'Next-Gen Apps :',
-  titleAccent: 'CodeMate AI Accelerates',
-  titleHighlight: 'Your Enterprise Journey.',
-  backgroundImage: '/enterprise-architecture/enterprise-architecture-bg.png',
-  groups: [
+export const ENTERPRISE_ARCHITECTURE_DATA = {
+  // Product names use the same casing as TOOLBOX_DATA, so both sections name each product the same way
+  // `image` is a product screenshot; `zoom` enlarges it and `left`/`top` (percent) set the point where the close-up starts
+  // Build has a separate `panelImage`, so its design can fill the card at any height with the panel beside it
+  lifecycle: {
+    work: {
+      title: 'Work', headline: 'Turn a request into a plan.',
+      detail: 'Work connects to the tools your business teams already use, from Slack and Jira to your CRM and ERP, and turns what it finds into a clear plan.',
+      action: 'Open Work', tools: ['Slack', 'Gmail', 'Jira', 'Google Drive', 'Notion'],
+      image: '/work/work-connected-tools.webp', imageAlt: 'Connectors screen in CodeMate Work', width: 1920, height: 1080, zoom: 1.68, left: 21.5, top: 6,
+    },
+    build: {
+      title: 'Build', headline: 'Turn designs into prototypes.',
+      detail: 'Import a Figma frame or describe an idea. Build turns it into a working interface your team can try before engineering starts.',
+      action: 'Open Build', tools: ['Figma'],
+      image: '/build/build-prototype-design.webp', imageAlt: 'Film archive page designed in CodeMate Build',
+      panelImage: '/build/build-prototype-panel.webp', panelAlt: 'Create a prototype panel in CodeMate Build',
+    },
+    cora: {
+      title: 'Cora', headline: 'Implement it in your IDE.',
+      detail: 'Ask Cora to write, debug and refactor code in VS Code, Antigravity, Windsurf or JetBrains. It reads your codebase and shows each change for you to review.',
+      action: 'Download Cora', tools: ['VS Code', 'Antigravity', 'Windsurf', 'IntelliJ IDEA', 'JetBrains'],
+      image: '/cora/cora-agentic-coding.png', imageAlt: 'Cora editing code inside an IDE', width: 1920, height: 1080, zoom: 1.7, left: 0, top: 4.5,
+    },
+    'cora-cli': {
+      title: 'Cora CLI', headline: 'Work from the terminal.',
+      detail: 'Ask questions, fix bugs and run tests without leaving your shell. Cora CLI works in Bash, PowerShell and Command Prompt.',
+      action: 'Download Cora CLI', tools: ['Bash', 'PowerShell', 'Command Prompt'],
+      image: '/cora-cli/cora-cli-natural-language-commands.png', imageAlt: 'Cora CLI answering a question about a codebase', width: 1920, height: 1080, zoom: 1.8, left: 0, top: 0,
+    },
+    'pr-review': {
+      title: 'PR Review Agent', headline: 'Catch gaps before merge.',
+      detail: 'The agent writes the pull request title and summary, then checks the code against your team’s review rules. Copy a ready-made prompt for any suggested fix straight into your coding agent.',
+      action: 'Get PR Review Agent', tools: ['GitHub', 'GitLab', 'Bitbucket', 'Azure DevOps'],
+      image: '/pr-review/pr-actionable-improvements.png', imageAlt: 'Suggested change from the PR Review Agent', width: 1500, height: 900, zoom: 1.6, left: 9.5, top: 17,
+    },
+  },
+  capabilities: [
     {
-      id: 'group-orchestration',
-      category: 'Enterprise-Ready AI Orchestration',
-      columns: 4,
-      items: [
-        {
-          id: 'agent-orchestration',
-          title: 'Agent Orchestration',
-          subtitle: 'Coordinate AI agents across workflows',
-        },
-        {
-          id: 'human-in-the-loop',
-          title: 'Human-in-the-loop',
-          subtitle: 'Human oversight and approvals',
-        },
-        {
-          id: 'enterprise-integrations',
-          title: 'Enterprise Integrations',
-          subtitle: 'Connect tools and existing systems',
-        },
-        {
-          id: 'shared-context',
-          title: 'Shared Context & Knowledge',
-          subtitle: 'Leverage organizational context',
-        },
-      ],
+      title: 'Agent orchestration',
+      detail: 'Agents automatically hand off code changes for testing and review.',
     },
     {
-      id: 'group-toolbox',
-      category: 'One Toolbox. Your Entire SDLC.',
-      columns: 5,
-      items: [
-        {
-          id: 'codemate-work',
-          title: 'CodeMate Work',
-          subtitle: 'AI-powered development workspace',
-        },
-        {
-          id: 'codemate-build',
-          title: 'CodeMate Build',
-          subtitle: 'Design and prototype applications',
-        },
-        {
-          id: 'codemate-cora',
-          title: 'CodeMate CORA',
-          subtitle: 'Autonomous coding agent',
-        },
-        {
-          id: 'cora-cli',
-          title: 'CORA-CLI',
-          subtitle: 'AI-powered development in your terminal',
-        },
-        {
-          id: 'pr-review-agent',
-          title: 'PR Review Agent',
-          subtitle: 'Automated code review and quality checks',
-        },
-      ],
+      title: 'Human-in-the-loop',
+      detail: 'Engineers inspect the changes, request revisions and decide what gets merged.',
     },
     {
-      id: 'group-infrastructure',
-      category: 'Your Models. Your Infrastructure. Your Control.',
-      columns: 3,
-      items: [
-        {
-          id: 'on-premise',
-          title: 'On-Premise',
-          subtitle: 'Deploy within your own environment',
-        },
-        {
-          id: 'hybrid',
-          title: 'Hybrid',
-          subtitle: 'Run workloads across private and public cloud environments.',
-        },
-        {
-          id: 'cloud',
-          title: 'Cloud',
-          subtitle: 'Flexible, scalable deployment',
-        },
-      ],
+      title: 'Enterprise integrations',
+      detail: 'Connect your issue tracker and repositories to trace each ticket to its pull request.',
+    },
+    {
+      title: 'Shared context & knowledge',
+      detail: 'Agents use your code, docs and team standards so you don’t have to repeat instructions.',
     },
   ],
-};
+  deployments: [
+    {
+      title: 'On-premises',
+      detail: 'Run agents on servers you manage when code must stay inside your network.',
+    },
+    {
+      title: 'Cloud',
+      detail: 'Add capacity for busy release cycles without maintaining your own servers.',
+    },
+    {
+      title: 'Hybrid',
+      detail: 'Keep core services on private infrastructure and run prototypes in the cloud.',
+    },
+  ],
+} as const;
 
 export interface WatchActionSectionData {
   titlePrefix: string;
@@ -676,8 +763,9 @@ export const WATCH_ACTION_DATA: WatchActionSectionData = {
   titleHighlight: 'CodeMate',
   titleSuffix: ' in Action',
   title: 'Watch CodeMate in Action',
+  // Caption shown under the Watch CodeMate video
   description:
-    'From developers to non-developers, it acts like your autonomous team mate that assist you in shipping code with AI.',
+    'From developers to non-developers, it acts like your autonomous teammate that assists you in shipping code with AI.',
   buttonText: 'Watch Video',
   youtubeVideoId: 'ux5jJgNkslE',
 };
@@ -717,7 +805,7 @@ export interface DevBoxSpec {
 export const DEVBOX_DATA: DevBoxSectionData = {
   // Opening beat, shown over the closed box before the film starts
   introLabel: 'CodeMate Dev Box',
-  introTitlePrefix: 'One box. A whole ', // Only the noun phrase is highlighted, so the plain part runs through "A whole"
+  introTitlePrefix: 'One box. A complete ', // Only the noun phrase is highlighted, so the plain part runs through "A complete"
   introTitleHighlight: 'AI Co-Worker.',
   // Closing beat, above the ZGX Nano specs
   titlePrefix: 'Sovereign AI. ',

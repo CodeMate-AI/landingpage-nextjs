@@ -1,0 +1,29 @@
+.progress {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, #1e90ff, #65deff);
+  animation: advance 7s linear both;
+}
+
+@keyframes advance {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Pause the rotation off screen and while keyboard focus is on a tab or inside the card */
+.showcase[data-running='false'] .progress,
+.showcase:has(input:focus-visible, .card :focus-visible) .progress {
+  animation-play-state: paused;
+}
+
+/* Pause while the pointer rests on the card, so nobody loses the text they are reading */
+@media (hover: hover) {
+  .showcase:has(.card:hover) .progress {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress { animation: none; }
+}

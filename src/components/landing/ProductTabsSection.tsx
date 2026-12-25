@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 // import HairlineFigure from '@/components/hairline/HairlineFigure';
 import { scrollCarouselByCard } from '@/lib/carousel';
+// Shared section padding keeps the gap between home page sections uniform
+import { SECTION_PY } from '@/lib/section-spacing';
 import { PRODUCT_TABS_DATA, ProductTabItem } from '@/data/landingData';
 
 const TABS = PRODUCT_TABS_DATA.tabs;
@@ -95,7 +97,7 @@ export default function ProductTabsSection() {
     <section
       id="features"
       aria-label="CodeMate Product Details"
-      className="relative w-full bg-[#0C0C0E] text-white flex flex-col items-center box-border overflow-hidden py-12 px-4 sm:py-16 md:py-20 sm:px-8 md:px-10 lg:py-24 lg:px-12 xl:py-[140px] xl:px-[90px] gap-6 sm:gap-8 md:gap-7 xl:gap-10 scroll-mt-24 sm:scroll-mt-24 lg:scroll-mt-28"
+      className={`relative w-full bg-[#0C0C0E] text-white flex flex-col items-center box-border overflow-hidden ${SECTION_PY} px-4 sm:px-8 md:px-10 lg:px-12 xl:px-[90px] gap-6 sm:gap-8 md:gap-7 xl:gap-10 scroll-mt-24 sm:scroll-mt-24 lg:scroll-mt-28`}
     >
       {/* ========================================================================= */}
       {/* Product Header (Responsive Left / Right layout with Navigation Controls)  */}
@@ -208,10 +210,10 @@ export default function ProductTabsSection() {
                   <article
                     key={card.id || `card-${idx}`}
                     data-carousel-card
-                    className="group flex flex-col items-start gap-2.5 sm:gap-4 w-full min-w-full sm:min-w-0 sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-64px)/3)] shrink-0 transition-transform duration-300 snap-start"
+                    className="flex flex-col items-start gap-2.5 sm:gap-4 w-full min-w-full sm:min-w-0 sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-64px)/3)] shrink-0 transition-transform duration-300 snap-start"
                   >
                     {/* Media Container: Background+Border+Shadow */}
-                    <div className="relative w-full aspect-video bg-[#121216] border border-white/6 rounded-[12px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.35)] overflow-hidden transition-all duration-300 group-hover:border-white/15">
+                    <div className="relative w-full aspect-video bg-[#121216] border border-white/6 rounded-[12px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.35)] overflow-hidden">
                       {/*
                         Animated SVGs (HairlineFigure) commented out in favor of product images:
                         card.figure ? (
@@ -232,6 +234,7 @@ export default function ProductTabsSection() {
                         ) : null
                       */}
                       {/* unoptimized preserves 100% lossless fidelity without Next.js downsampling */}
+                      {/* The 1% scale covers the hairline gap the border leaves beside a 16:9 image, so no second line shows */}
                       <Image
                         src={card.image}
                         alt={card.title}
@@ -239,7 +242,7 @@ export default function ProductTabsSection() {
                         unoptimized
                         className={`${
                           card.imageFit === 'fill' ? 'object-fill' : 'object-contain'
-                        } object-center transition-none`}
+                        } object-center scale-[1.01] transition-none`}
                       />
                     </div>
 

@@ -1,217 +1,89 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
-
-interface YTPlayerInstance {
-  mute: () => void;
-  playVideo: () => void;
-  pauseVideo: () => void;
-  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
-  unloadModule?: (moduleName: string) => void;
-  setOption?: (module: string, option: string, value: unknown) => void;
-  destroy: () => void;
-}
-
-declare global {
-  interface Window {
-    YT?: {
-      Player: new (element: HTMLElement, options: any) => YTPlayerInstance;
-      PlayerState?: {
-        ENDED: number;
-        PLAYING: number;
-        PAUSED: number;
-        BUFFERING: number;
-        CUED: number;
-      };
-    };
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
 
 interface VideoEmbedProps {
   videoId?: string;
-  shouldPlay?: boolean;
+  title?: string;
 }
 
 const DEFAULT_VIDEO_ID = 'ux5jJgNkslE';
 
+// Silent 15-second loop cut from the YouTube video (0:19.5 to 0:35), plus its first frame as the poster
+const PREVIEW_SRC = '/watch-action/preview.mp4';
+const PREVIEW_POSTER = '/watch-action/poster.webp';
+
+// Silent looping preview with a play button; the YouTube player loads only after a click, so the page ships no player script and the video plays with sound
 export default function VideoEmbed({
   videoId = DEFAULT_VIDEO_ID,
-  shouldPlay = false,
+  title = 'Watch CodeMate in Action',
 }: VideoEmbedProps) {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const playerRef = useRef<YTPlayerInstance | null>(null);
-  const shouldPlayRef = useRef(shouldPlay);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isNearViewport, setIsNearViewport] = useState(false);
+  const previewRef = useRef<HTMLVideoElement>(null);
 
-  // Synchronize shouldPlay state with player playback
+  // Plays the preview only while it is on screen, so it downloads late and stops using the CPU once scrolled past; reduced-motion visitors keep the poster
   useEffect(() => {
-    shouldPlayRef.current = shouldPlay;
-    if (!playerRef.current) return;
+    const video = previewRef.current;
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    if (shouldPlay) {
-      playerRef.current.playVideo();
-    } else {
-      playerRef.current.pauseVideo();
-    }
-  }, [shouldPlay]);
-
-  // Hold back the YouTube player's scripts until the section is one screen away
-  useEffect(() => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsNearViewport(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '250px 0px' }
-    );
-    observer.observe(wrapper);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        // play() rejects when the browser blocks autoplay (for example in battery saver); the poster then stays, which is fine
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+    observer.observe(video);
     return () => observer.disconnect();
-  }, []);
+  }, [isPlaying]);
 
-  // Load the YouTube API and initialize the player once the section is close
-  useEffect(() => {
-    if (!isNearViewport) return;
-
-    let isMounted = true;
-
-    const disableCaptions = (target: {
-      unloadModule?: (moduleName: string) => void;
-      setOption?: (module: string, option: string, value: unknown) => void;
-    }) => {
-      target.unloadModule?.('captions');
-      target.unloadModule?.('cc');
-      target.setOption?.('captions', 'track', {});
-      target.setOption?.('cc', 'track', {});
-    };
-
-    const setupPlayer = () => {
-      if (!isMounted || !containerRef.current || !window.YT?.Player) {
-        return;
-      }
-
-      new window.YT.Player(containerRef.current, {
-        videoId,
-        playerVars: {
-          autoplay: 0,
-          mute: 1,
-          loop: 1,
-          playlist: videoId,
-          controls: 0,
-          showinfo: 0,
-          rel: 0,
-          modestbranding: 1,
-          disablekb: 1,
-          iv_load_policy: 3,
-          cc_load_policy: 0,
-          cc_lang_pref: 'none',
-          playsinline: 1,
-        },
-        events: {
-          onReady: (event: { target: YTPlayerInstance }) => {
-            if (!isMounted) return;
-            playerRef.current = event.target;
-            event.target.mute();
-            disableCaptions(event.target);
-            // The player has no visible controls, so keyboard focus must not enter it
-            wrapperRef.current?.querySelector('iframe')?.setAttribute('tabindex', '-1');
-
-            // If the user already scrolled into position, play immediately
-            if (shouldPlayRef.current) {
-              event.target.playVideo();
-            }
-          },
-          onStateChange: (event: { data: number; target: YTPlayerInstance }) => {
-            if (!isMounted) return;
-
-            // State 1: PLAYING
-            if (event.data === 1) {
-              disableCaptions(event.target);
-
-              if (shouldPlayRef.current) {
-                setIsPlaying(true);
-              } else {
-                event.target.pauseVideo();
-              }
-            }
-
-            // State 0: ENDED (Seamless loop fail-safe)
-            if (event.data === 0) {
-              event.target.seekTo(0, true);
-              if (shouldPlayRef.current) {
-                event.target.playVideo();
-              }
-            }
-          },
-        },
-      });
-    };
-
-    const initYouTube = () => {
-      if (window.YT?.Player) {
-        setupPlayer();
-        return;
-      }
-
-      const existingScript = document.querySelector<HTMLScriptElement>(
-        'script[src="https://www.youtube.com/iframe_api"]'
-      );
-
-      if (!existingScript) {
-        const tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        const firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag?.parentNode?.insertBefore(tag, firstScriptTag);
-      }
-
-      const previousReady = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => {
-        previousReady?.();
-        setupPlayer();
-      };
-    };
-
-    initYouTube();
-
-    return () => {
-      isMounted = false;
-      playerRef.current?.destroy();
-      playerRef.current = null;
-    };
-  }, [videoId, isNearViewport]);
-
-  const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+  if (isPlaying) {
+    return (
+      <iframe
+        className="absolute inset-0 h-full w-full"
+        src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    );
+  }
 
   return (
-    <div ref={wrapperRef} className="relative h-full w-full overflow-hidden bg-black pointer-events-none">
-      {/* Preloaded YouTube player iframe */}
-      <div
-        ref={containerRef}
-        className="h-full w-full [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:pointer-events-none"
+    <button
+      type="button"
+      onClick={() => setIsPlaying(true)}
+      aria-label={`Play video: ${title}`}
+      className="group absolute inset-0 h-full w-full cursor-pointer overflow-hidden bg-black"
+    >
+      {/* Muted, looping and inline so browsers allow it to play without a click; preload none keeps the 1.2 MB clip off the initial page load */}
+      <video
+        ref={previewRef}
+        src={PREVIEW_SRC}
+        poster={PREVIEW_POSTER}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
       />
 
-      {/* High-resolution preview poster eliminates blank screens and fades when playback begins */}
-      <div
-        className={`absolute inset-0 w-full h-full transition-opacity duration-500 pointer-events-none ${
-          isPlaying ? 'opacity-0' : 'opacity-100'
-        }`}
-      >
-        <Image
-          src={thumbnailUrl}
-          alt="CodeMate Video Preview"
-          fill
-          sizes="(max-width: 1024px) 100vw, 960px"
-          className="object-cover"
-        />
-      </div>
-    </div>
+      {/* Dark rounded-square play button with an outlined triangle; it grows slightly on hover and presses in on click */}
+      <span className="absolute left-1/2 top-1/2 grid size-16 sm:size-[76px] lg:size-[88px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[22%] border border-white/10 bg-[#1d1c1b] shadow-[0_8px_30px_rgba(0,0,0,0.25)] transition-transform duration-200 group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none">
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="white"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+          className="w-[36%] translate-x-[6%]"
+        >
+          <path d="M5 2.5 L20.5 12 L5 21.5 Z" />
+        </svg>
+      </span>
+    </button>
   );
 }
