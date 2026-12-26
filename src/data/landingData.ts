@@ -53,7 +53,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'End-to-end AI coding agent for writing, securing, and quality-gating code directly in your IDE.',
       logo: '/logos/brand/codemate-cora-logo.png',
-      previewImage: '/cora/cora-in-your-ide.webp',
+      previewImage: '/cora/cora-toolbox.webp',
       link: '/download',
       isExternal: false,
     },
