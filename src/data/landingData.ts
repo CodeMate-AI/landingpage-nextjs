@@ -32,7 +32,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Turns deep research and feasibility into production-ready code through AI-driven intelligence.',
       logo: '/logos/brand/codemate-work-logo.png',
-      previewImage: '/work/work-home-graphs.webp',
+      previewImage: '/work/work-prompt-to-priorities.webp',
       previewCentered: true,
       link: 'https://app.codemate.ai/work',
       isExternal: true,
@@ -53,7 +53,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'End-to-end AI coding agent for writing, securing, and quality-gating code directly in your IDE.',
       logo: '/logos/brand/codemate-cora-logo.png',
-      previewImage: '/cora/cora-in-your-ide.webp',
+      previewImage: '/cora/cora-toolbox.webp',
       link: '/download',
       isExternal: false,
     },
@@ -73,7 +73,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Automates code reviews and security analysis across GitHub, GitLab, Bitbucket, and Azure DevOps.',
       logo: '/logos/brand/codemate-pr-review-logo.svg',
-      previewImage: '/pr-review/pr-toolbox.webp',
+      previewImage: '/pr-review/pr-review-toolbox.webp',
       link: 'https://github.com/apps/codemate-ai-pr-review-agent',
       isExternal: true,
     },
@@ -537,36 +537,60 @@ export const PRODUCT_TABS_DATA: ProductTabsSectionData = {
         'Automate code reviews with actionable feedback on correctness, maintainability, security, and performance: directly in your pull request.',
       cards: [
         {
-          id: 'pr-1',
-          title: 'Automated PR Reviews',
+          id: 'pr-5',
+          title: 'PR Title Generation',
           description:
-            'Analyze pull requests and surface potential issues with structured, actionable feedback.',
-          image: '/pr-review/pr-automated-reviews.webp',
-          figure: 'prreview',
+            'Give every pull request a clear title based on what changed in the code.',
+          image: '/pr-review/pr-title.webp',
         },
         {
-          id: 'pr-2',
-          title: 'Security & Quality Checks',
+          id: 'pr-6',
+          title: 'PR Description Generation',
           description:
-            'Identify potential security concerns, code smells, complexity, and maintainability issues.',
-          image: '/pr-review/pr-security-quality.webp',
-          figure: 'prshield',
+            'Get the change type and a short summary written into the pull request for you.',
+          image: '/pr-review/pr-description.webp',
         },
         {
-          id: 'pr-3',
-          title: 'Actionable Improvements',
+          id: 'pr-7',
+          title: 'Inline Code Review',
           description:
-            'Get AI-generated suggestions to improve readability, performance, and coding practices.',
-          image: '/pr-review/pr-actionable-improvements.webp',
-          figure: 'prsuggest',
+            'Get comments on the exact lines that need attention, each labeled by type and severity.',
+          image: '/pr-review/pr-inline-comments.webp',
         },
         {
-          id: 'pr-4',
-          title: 'PR Documentation',
+          id: 'pr-8',
+          title: 'Suggested Fixes',
           description:
-            'Generate pull request descriptions, code walkthroughs, labels, and changelog updates.',
-          image: '/pr-review/pr-documentation.webp',
-          figure: 'prdocs',
+            'See the current code and a proposed fix together, right in the pull request.',
+          image: '/pr-review/pr-suggested-fixes.webp',
+        },
+        {
+          id: 'pr-9',
+          title: 'Copy Prompt for Cora',
+          description:
+            'Copy a ready-made prompt for each finding and paste it into Cora or any other AI assistant to fix it.',
+          image: '/pr-review/pr-cora-prompt.webp',
+        },
+        {
+          id: 'pr-10',
+          title: 'Code Analysis',
+          description:
+            'Compare how the code behaves before and after the change, scenario by scenario.',
+          image: '/pr-review/pr-code-analysis.webp',
+        },
+        {
+          id: 'pr-11',
+          title: 'Changes Walkthrough',
+          description:
+            'See what changed in each file, grouped by type, with a one-line summary.',
+          image: '/pr-review/pr-walkthrough.webp',
+        },
+        {
+          id: 'pr-12',
+          title: 'Review Summary',
+          description:
+            'Check which files and commits were reviewed and how many findings were posted.',
+          image: '/pr-review/pr-review-summary.webp',
         },
       ],
     },
