@@ -32,7 +32,7 @@ export const TOOLBOX_DATA: ToolboxSectionData = {
       description:
         'Turns deep research and feasibility into production-ready code through AI-driven intelligence.',
       logo: '/logos/brand/codemate-work-logo.png',
-      previewImage: '/work/work-home-graphs.webp',
+      previewImage: '/work/work-prompt-to-priorities.webp',
       previewCentered: true,
       link: 'https://app.codemate.ai/work',
       isExternal: true,
