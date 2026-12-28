@@ -60,7 +60,7 @@ export default function HeroSection() {
         <div className="flex flex-col gap-4">
           <h1
             id="hero-heading"
-            className={`${instrumentSerif.className} text-[clamp(2.5rem,11.4vw,4.25rem)] leading-[1.13] tracking-[-0.02em] text-white`}
+            className={`${instrumentSerif.className} text-[clamp(2rem,11.4vw,4.25rem)] leading-[1.13] tracking-[-0.02em] text-white`}
           >
             <HeadlineLine words={italicWords} startIndex={0} className="italic" />
             <HeadlineLine words={regularWords} startIndex={italicWords.length} />

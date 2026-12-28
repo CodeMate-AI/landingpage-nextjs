@@ -30,6 +30,7 @@ function Statement() {
   const isOnScreen = useInView(headingRef);
 
   return (
+    // The text shrinks below 360px so the longest phrase and its icon still fit on one line
     <motion.h2
       ref={headingRef}
       data-running={isOnScreen}
@@ -37,7 +38,7 @@ function Statement() {
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.5 }}
-      className="mx-auto text-center text-[27px] leading-[1.45] font-medium tracking-[-0.02em] text-[#9ca1ac]/70 sm:text-[34px] xl:text-[40px]"
+      className="mx-auto text-center text-[min(27px,7.5vw)] leading-[1.45] font-medium tracking-[-0.02em] text-[#9ca1ac]/70 sm:text-[34px] xl:text-[40px]"
     >
       {mutedWords.map((word, index) => (
         <span key={index}>

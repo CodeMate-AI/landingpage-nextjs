@@ -345,14 +345,20 @@ export default function Navbar() {
               </div>
 
               {/* Login keeps the pill's right end; the wide gap between the two follows the design */}
-              <a
-                href={LOGIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 rounded-full bg-[#3b82f6] px-5 py-1.5 text-sm text-white transition-colors hover:bg-[#2563eb] sm:px-6 sm:py-2 sm:text-base"
-              >
-                Login
-              </a>
+              <div className="flex items-center gap-1">
+                {/* Phones and tablets have no other menu once scrolled, so the pill carries the menu button there */}
+                <button type="button" onClick={() => setMenu(true)} aria-label="Open menu" className="-my-2 grid size-11 cursor-pointer place-items-center text-white lg:hidden">
+                  <Menu aria-hidden="true" className="size-5 sm:size-6" />
+                </button>
+                <a
+                  href={LOGIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 rounded-full bg-[#3b82f6] px-5 py-1.5 text-sm text-white transition-colors hover:bg-[#2563eb] sm:px-6 sm:py-2 sm:text-base"
+                >
+                  Login
+                </a>
+              </div>
             </div>
           </motion.div>
         )}
@@ -407,12 +413,13 @@ export default function Navbar() {
             {/* Right side: Hamburger icon only (mobile and tablet) */}
             <div className="flex items-center gap-2 xs:gap-3 sm:gap-4 shrink-0 text-right">
               {/* Hamburger / Close icon (right-most) */}
-              <motion.div
+              {/* 44px touch area; the negative margins keep the icon and the bar height where they are */}
+              <motion.button
+                type="button"
                 onClick={() => { setMenu(state => !state); }}
                 whileTap={{ scale: 0.92 }}
                 aria-label={isMenu ? "Close menu" : "Open menu"}
-                role="button"
-                className="flex justify-center items-center cursor-pointer p-1 text-white hover:text-neutral-200 transition-colors"
+                className="flex size-11 -my-2 -mr-2 justify-center items-center cursor-pointer text-white hover:text-neutral-200 transition-colors"
               >
                 <Menu
                   className={cn(
@@ -430,7 +437,7 @@ export default function Navbar() {
                       : "hidden scale-75 rotate-45"
                   )}
                 />
-              </motion.div>
+              </motion.button>
             </div>
           </motion.div>
         </div>
