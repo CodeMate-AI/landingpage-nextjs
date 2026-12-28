@@ -46,6 +46,8 @@ export default function VideoEmbed({
         title={title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
+        // YouTube refuses to play (Error 153) without the site's origin as referrer, and the server's same-origin header would strip it
+        referrerPolicy="strict-origin-when-cross-origin"
       />
     );
   }
