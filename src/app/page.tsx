@@ -1,12 +1,10 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import { BackgroundGradientAnimation } from '@/components/ui/background-gradient-animation';
 import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
+import HeroStage from '@/components/landing/hero/HeroStage';
 import ToolboxSection from '@/components/landing/ToolboxSection';
 import ProductTabsSection from '@/components/landing/ProductTabsSection';
 import DevBoxTeaser from '@/components/landing/devbox/DevBoxTeaser'; // Still Dev Box teaser between Toolbox and ProductTabs; the film moved to /devbox
@@ -20,10 +18,7 @@ import WatchActionSection from '@/components/landing/WatchActionSection';
 import Achivements from '@/components/achivements';
 import MediaPresence from '@/components/media-presence';
 
-const SWE_BENCH_BLOG_URL = '/blog/cora-hits-sota-76-on-swe-bench-verified';
-
 function Page() {
-  const heroRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLDivElement>(null);
 
@@ -65,7 +60,7 @@ function Page() {
         cursor: ARROW_CURSOR, // Shared with the /devbox page
       }}
       ref={mainRef}
-      className="relative bg-zinc-950 pt-[92px] sm:pt-[104px] lg:pt-[110px]"
+      className="relative bg-zinc-950"
     >
       {/* Floating scroll-to-top / scroll-to-bottom arrow button */}
       <AnimatePresence>
@@ -112,144 +107,9 @@ function Page() {
       <Navbar />
 
       {/* ========================================================================= */}
-      {/* SECTION 1: HERO & PRIMARY ACTION AREA                                     */}
-      {/* Background animation canvas, headline, badge, and CTA action buttons      */}
+      {/* HERO AND ABOUT: product labels travel from one to the other on scroll     */}
       {/* ========================================================================= */}
-      <div className="h-auto lg:h-screen lg:max-h-[740px] lg:min-h-[580px] w-full overflow-x-hidden relative">
-        <BackgroundGradientAnimation
-          className="w-full overflow-hidden"
-          interactive={true}
-          gradientBackgroundStart="rgb(9, 9, 11)"
-          gradientBackgroundEnd="rgb(9, 9, 11)"
-          firstColor="0, 255, 255"
-          secondColor="30, 144, 255"
-          thirdColor="0, 255, 255"
-          fourthColor="255, 255, 255"
-          pointerColor="30, 144, 255"
-          size="100%"
-        >
-          <div
-            ref={heroRef}
-            className="relative h-auto lg:h-screen lg:max-h-[740px] lg:min-h-[580px] w-full z-50 overflow-hidden cursor-default flex flex-col justify-start pt-14 sm:pt-16 lg:pt-10 xl:pt-12 pb-8 lg:pb-10"
-          >
-            {/* Same grain and scale as the full image (one tile is a quarter of its 1024px width) */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 opacity-5 z-0 pointer-events-none bg-[url('/ui/bg-noise-tile.png')] bg-repeat bg-size-[25%_auto]"
-            />
-
-            <div className="relative z-50 w-full px-5 sm:px-8 lg:px-0 lg:pl-[calc(3.3vw+3rem)] lg:pr-12 flex flex-col items-start">
-              {/* Entrance pacing: headline words about 0.1s apart, then description, announcement and buttons overlap, so all is in place by about 1.1s */}
-              <h1 className="text-[min(clamp(1.65rem,6.8vw,2.25rem),7.3vw)] sm:text-[clamp(2.5rem,5.5vw,3.75rem)] lg:text-[clamp(3.5rem,5.8vw,6rem)] leading-[1.08] font-semibold flex flex-col gap-0.5 z-50 xxlHerotext text-left mt-1 sm:mt-3 lg:mt-1.5">
-                <span className="xxlHero z-50 block whitespace-nowrap">
-                  <motion.span
-                    initial={{ opacity: 0, filter: 'blur(10px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.3 }}
-                    className="bg-linear-to-b from-white to-gray-300/60 bg-clip-text text-transparent inline-block pb-[0.2em] mb-[-0.2em]"
-                  >
-                    Sovereign
-                  </motion.span>{' '}
-                  <motion.span
-                    initial={{ opacity: 0, filter: 'blur(10px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.3, delay: 0.12 }}
-                    className="bg-linear-to-b from-white to-gray-300/60 bg-clip-text text-transparent inline-block pb-[0.2em] mb-[-0.2em]"
-                  >
-                    AI
-                  </motion.span>{' '}
-                  <motion.span
-                    initial={{ opacity: 0, filter: 'blur(10px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.2, delay: 0.24 }}
-                    className="bg-linear-to-b from-white to-gray-300/60 bg-clip-text text-transparent inline-block pb-[0.2em] mb-[-0.2em]"
-                  >
-                    for
-                  </motion.span>
-                </span>
-                <span className="z-50 block whitespace-nowrap pb-1.5">
-                  <motion.span
-                    initial={{ opacity: 0, filter: 'blur(10px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.3, delay: 0.34 }}
-                    className="bg-linear-to-b from-white to-gray-300/60 bg-clip-text text-transparent inline-block pb-[0.2em] mb-[-0.2em]"
-                  >
-                    Software
-                  </motion.span>{' '}
-                  <motion.span
-                    initial={{ opacity: 0, filter: 'blur(10px)' }}
-                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.3, delay: 0.44 }}
-                    className="bg-linear-to-b from-white to-gray-300/60 bg-clip-text text-transparent inline-block pb-[0.2em] mb-[-0.2em]"
-                  >
-                    Development
-                  </motion.span>
-                </span>
-              </h1>
-
-              <motion.div
-                initial={{ opacity: 0, filter: 'blur(10px)' }}
-                animate={{ opacity: 1, filter: 'blur(0px)' }}
-                transition={{ duration: 0.35, delay: 0.55 }}
-                className="flex flex-col font-normal text-sm sm:text-base md:text-lg lg:text-xl gap-1 leading-relaxed mt-4 lg:mt-6 text-neutral-300 text-left max-w-3xl sm:leading-[1.5rem] md:leading-[1.75rem] lg:leading-[1.75rem]"
-              >
-                <p>
-                  Build and ship faster with AI that works where your data lives, keeping your data, code, intelligence, and AI under your control.
-                </p>
-              </motion.div>
-
-              {/* SOTA announcement as a plain text link, not a box, so Download and Try for Free stay the only buttons; 44px tall for touch */}
-              <motion.div
-                initial={{ y: -12, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.3, delay: 0.65 }}
-                className="w-full flex justify-start mt-3 sm:mt-4 z-[100]"
-              >
-                <a
-                  href={SWE_BENCH_BLOG_URL}
-                  aria-label="Read announcement: Cora is now State-of-the-Art"
-                  className="group inline-flex min-h-11 max-w-full items-center gap-1.5 text-xs sm:text-sm text-neutral-400 transition-colors hover:text-white"
-                >
-                  {/* The underline draws in from the left on hover, the site's link cue */}
-                  <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
-                    <span translate="no">Cora</span> is now <span className="font-semibold text-white">State-of-the-Art</span>
-                  </span>
-                  <ChevronRight className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" size={14} strokeWidth={2} aria-hidden="true" />
-                </a>
-              </motion.div>
-
-              {/* Action Call-to-Action Buttons */}
-              <motion.div
-                initial={{ opacity: 0, filter: 'blur(10px)', y: 20 }}
-                animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-                transition={{ duration: 0.4, delay: 0.7 }}
-                className="flex flex-col sm:flex-row justify-start items-center gap-3 sm:gap-4 text-sm md:text-base mt-4 sm:mt-5 w-full sm:w-auto"
-              >
-                <Link href="/download" aria-label="Download CodeMate AI's ToolBox" className="w-full sm:w-auto">
-                  <motion.button
-                    type="button"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="h-12 sm:h-12 px-7 sm:px-8 w-full sm:w-auto flex items-center justify-center bg-black text-white rounded-md font-semibold border border-white/20 hover:border-white/40 transition-colors whitespace-nowrap"
-                  >
-                    Download
-                  </motion.button>
-                </Link>
-                <a href="https://app.codemate.ai/dashboard" aria-label="Try CodeMate AI for Free" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-                  <motion.button
-                    type="button"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="h-12 sm:h-12 px-7 sm:px-8 w-full sm:w-auto flex items-center justify-center bg-white text-black rounded-md font-semibold hover:bg-neutral-200 transition-colors whitespace-nowrap"
-                  >
-                    Try for Free
-                  </motion.button>
-                </a>
-              </motion.div>
-            </div>
-          </div>
-        </BackgroundGradientAnimation>
-      </div>
+      <HeroStage />
 
       {/* ========================================================================= */}
       {/* TOOLBOX SECTION                                                           */}
