@@ -17,7 +17,7 @@ export const HERO_DATA = {
     'CodeMate helps teams build and ship software faster across the entire software development lifecycle; while keeping their data, code, intelligence, and AI under their control.',
   ctaText: 'Download Toolbox',
   ctaLink: '/download',
-  // Below xl the labels sit in rows above and below the headline and land above the statement, because the sides have no room for them
+  // Below xl the labels sit in rows above and below the headline and land around and above the "About Us" label, because the sides have no room for them
   chips: [
     {
       name: 'PR Review Agent',
@@ -41,7 +41,7 @@ export const HERO_DATA = {
       logoClass: 'w-[24px] scale-[2.1]',
       heroClass: 'left-[14%] top-[23.5%] sm:left-[40%] sm:top-[16.5%] xl:left-[78.9%] xl:top-[42.6%]',
       drift: { x: 23, y: 30 },
-      aboutClass: 'left-[2%] -top-[54px] sm:left-[8%] xl:left-[calc(50%+411px)] xl:top-[3px]',
+      aboutClass: 'left-[14%] -top-[160px] sm:left-[22%] xl:left-[calc(50%+411px)] xl:top-[3px]',
     },
     {
       name: 'CodeMate Work',
@@ -49,7 +49,7 @@ export const HERO_DATA = {
       logoClass: 'w-[26px]',
       heroClass: 'left-[6%] top-[79%] sm:left-[10%] sm:top-[79%] xl:left-[11.4%] xl:top-[54.7%]',
       drift: { x: -20, y: -20 },
-      aboutClass: 'left-[33%] -top-[54px] xl:left-[calc(50%-458px)] xl:-top-[7px]',
+      aboutClass: 'left-[35%] -top-[160px] sm:left-[38%] xl:left-[calc(50%-458px)] xl:-top-[7px]',
     },
     {
       name: 'Cora CLI',
@@ -57,7 +57,7 @@ export const HERO_DATA = {
       logoClass: 'w-[34px]',
       heroClass: 'left-[26%] top-[92%] sm:left-[40%] sm:top-[88%] xl:left-[27.5%] xl:top-[77.3%]',
       drift: { x: -20, y: 18 },
-      aboutClass: 'right-[33%] -top-[54px] xl:right-auto xl:left-[calc(50%-558px)] xl:top-[123px]',
+      aboutClass: 'right-[35%] -top-[160px] sm:right-[38%] xl:right-auto xl:left-[calc(50%-558px)] xl:top-[123px]',
     },
     {
       name: 'CodeMate Cloud Agent',
@@ -65,7 +65,7 @@ export const HERO_DATA = {
       logoClass: 'w-[26px]',
       heroClass: 'left-[44%] top-[85.5%] sm:left-[64%] sm:top-[80%] xl:left-[73.1%] xl:top-[66.5%]',
       drift: { x: -20, y: 0 },
-      aboutClass: 'right-[2%] -top-[54px] sm:right-[8%] xl:right-auto xl:left-[calc(50%+468px)] xl:top-[176px]',
+      aboutClass: 'right-[14%] -top-[160px] sm:right-[22%] xl:right-auto xl:left-[calc(50%+468px)] xl:top-[176px]',
     },
   ] satisfies HeroProductChip[],
 };

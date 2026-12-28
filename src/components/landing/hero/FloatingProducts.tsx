@@ -13,6 +13,7 @@ const SMALL_SCREEN_DRIFT = 0.25; // Below xl the labels sit close to the headlin
 interface Offset {
   x: number;
   y: number;
+  crossesText: boolean; // True below xl for labels above the headline: their way down runs behind the hero text
 }
 
 // The product's own logo, centred in a square of fixed size so every logo lines up
@@ -37,16 +38,20 @@ function FloatingChip({ chip, index, progress, drift, offset, isFolded }: Floati
   const prefersReducedMotion = useReducedMotion();
   // All icons share one pace, so the group keeps its arrangement on the way down
   const travel = useTransform(progress, [FOLD_AT, 1], [0, 1]);
-  // The label's dark ground covers text the icon passes over, then clears so the bare logo lands; with reduced motion the label stays put and keeps it
-  const ground = useTransform(travel, [0.7, 1], ['rgba(35, 36, 36, 1)', `rgba(35, 36, 36, ${prefersReducedMotion ? 1 : 0})`]);
+  // A faint see-through ground, so the hero's own colour and glow show through the label; it clears while the label folds, so only the bare logo travels
+  const ground = useTransform(travel, [0, 0.08], ['rgba(255, 255, 255, 0.04)', `rgba(255, 255, 255, ${prefersReducedMotion ? 0.04 : 0})`]);
+  // Sideways movement runs ahead of the fall, so icons swing clear of the text on a curved path
+  const swing = useTransform(travel, (value) => 1 - (1 - value) ** 2);
   // The drift fades out as the travel grows, so every icon still lands exactly on its spot
-  const x = useTransform(() => travel.get() * offset.x + (1 - travel.get()) * drift.get() * chip.drift.x);
+  const x = useTransform(() => swing.get() * offset.x + (1 - swing.get()) * drift.get() * chip.drift.x);
   const y = useTransform(() => travel.get() * offset.y + (1 - travel.get()) * drift.get() * chip.drift.y);
+  // Hides an icon while it passes behind the hero text and brings it back below the button
+  const visibility = useTransform(travel, [0, 0.08, 0.7, 0.86], offset.crossesText ? [1, 0, 0, 1] : [1, 1, 1, 1]);
   const entranceDelay = FIRST_CHIP_DELAY + index * 0.08;
 
   return (
     <li data-chip-start className={`absolute -mt-[18px] ${chip.heroClass}`}>
-      <motion.div style={{ x, y }}>
+      <motion.div style={{ x, y, opacity: visibility }}>
         <motion.div
           className="flex w-fit items-center"
           style={{ backgroundColor: ground }}
@@ -97,11 +102,13 @@ export default function FloatingProducts({ stageRef, progress }: FloatingProduct
     const measure = () => {
       const landings = stage.querySelectorAll('[data-chip-landing]');
       const starts = list.querySelectorAll('[data-chip-start]');
+      const isNarrow = !window.matchMedia('(min-width: 1280px)').matches;
+      const headlineTop = stage.querySelector('h1')?.getBoundingClientRect().top ?? 0;
       setOffsets(
         Array.from(starts, (start, index) => {
           const from = start.getBoundingClientRect();
           const to = landings[index].getBoundingClientRect();
-          return { x: to.left - from.left, y: to.top - from.top };
+          return { x: to.left - from.left, y: to.top - from.top, crossesText: isNarrow && from.top < headlineTop };
         }),
       );
     };
@@ -142,7 +149,7 @@ export default function FloatingProducts({ stageRef, progress }: FloatingProduct
           index={index}
           progress={progress}
           drift={drift}
-          offset={offsets[index] ?? { x: 0, y: 0 }}
+          offset={offsets[index] ?? { x: 0, y: 0, crossesText: false }}
           isFolded={isFolded}
         />
       ))}

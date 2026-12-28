@@ -304,32 +304,32 @@ export default function Navbar() {
 
       {/* ========================================== */}
       {/* UI SECTION: SCROLLED FLOATING PILL NAVBAR */}
-      {/* Drops in from top to bottom on scroll      */}
+      {/* Forms in place as the full bar condenses   */}
       {/* Universal across mobile, iPad, and desktop*/}
       {/* ========================================== */}
       <AnimatePresence>
         {isCompact && !isMenu && (
           <motion.div
             key="scrolled-floating-pill-navbar"
-            initial={{ y: -70, opacity: 0 }}
+            initial={{ y: -8, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -70, opacity: 0 }}
-            transition={{
-              type: "spring",
-              stiffness: 400,
-              damping: 30,
-              mass: 0.8,
-            }}
+            exit={{ y: -8, opacity: 0 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
             className="fixed top-3 inset-x-0 mx-auto z-999999999 flex justify-center items-center pointer-events-none px-4"
           >
-            <div
+            {/* Starts near the full bar's width and draws in, so the bar reads as shrinking into the pill */}
+            <motion.div
+              initial={{ maxWidth: 720 }}
+              animate={{ maxWidth: 348 }}
+              exit={{ maxWidth: 720 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 background: 'rgba(16, 21, 32, 0.92)',
                 boxShadow: '0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08)',
                 backdropFilter: 'blur(20px)',
                 WebkitBackdropFilter: 'blur(20px)',
               }}
-              className={cn(manrope.className, "pointer-events-auto flex w-full max-w-[348px] items-center justify-between rounded-full pl-3.5 pr-2 py-2 sm:pl-4 border border-[#3b82f6]/30")}
+              className={cn(manrope.className, "pointer-events-auto flex w-full items-center justify-between rounded-full pl-3.5 pr-2 py-2 sm:pl-4 border border-[#3b82f6]/30")}
             >
               {/* CodeMate Icon Mark */}
               <div
@@ -345,21 +345,15 @@ export default function Navbar() {
               </div>
 
               {/* Login keeps the pill's right end; the wide gap between the two follows the design */}
-              <div className="flex items-center gap-1">
-                {/* Phones and tablets have no other menu once scrolled, so the pill carries the menu button there */}
-                <button type="button" onClick={() => setMenu(true)} aria-label="Open menu" className="-my-2 grid size-11 cursor-pointer place-items-center text-white lg:hidden">
-                  <Menu aria-hidden="true" className="size-5 sm:size-6" />
-                </button>
-                <a
-                  href={LOGIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 rounded-full bg-[#3b82f6] px-5 py-1.5 text-sm text-white transition-colors hover:bg-[#2563eb] sm:px-6 sm:py-2 sm:text-base"
-                >
-                  Login
-                </a>
-              </div>
-            </div>
+              <a
+                href={LOGIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 rounded-full bg-[#3b82f6] px-5 py-1.5 text-sm text-white transition-colors hover:bg-[#2563eb] sm:px-6 sm:py-2 sm:text-base"
+              >
+                Login
+              </a>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
