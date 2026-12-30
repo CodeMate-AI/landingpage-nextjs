@@ -1,5 +1,104 @@
 import type { HairlineFigureName } from '@/components/hairline/HairlineFigure';
 
+// A product label that floats in the hero, then folds to its icon and lands beside the About statement on scroll
+export interface HeroProductChip {
+  name: string;
+  logo: string;
+  logoClass: string; // Drawn size; it differs because the logo files have different empty margins
+  heroClass: string; // Resting place in the hero
+  drift: { x: number; y: number }; // How far the label glides from its hero place, in px on wide screens
+  aboutClass: string; // Landing place, measured from the About statement box; it keeps the hero's top to bottom order so icons never cross
+}
+
+export const HERO_DATA = {
+  titleItalic: 'Build & Launch',
+  titleRegular: 'Digital Products Faster',
+  description:
+    'CodeMate helps teams build and ship software faster across the entire software development lifecycle; while keeping their data, code, intelligence, and AI under their control.',
+  ctaText: 'Download Toolbox',
+  ctaLink: '/download',
+  // Below xl the labels sit in rows above and below the headline and land around and above the "About Us" label, because the sides have no room for them
+  chips: [
+    {
+      name: 'PR Review Agent',
+      logo: '/logos/brand/codemate-pr-review-logo.svg',
+      logoClass: 'w-[26px]',
+      heroClass: 'left-[4%] top-[14%] sm:left-[8%] sm:top-[18.5%] xl:left-[14.9%] xl:top-[30.9%]',
+      drift: { x: 21, y: -22 },
+      aboutClass: 'left-[2%] -top-[104px] sm:left-[8%] xl:left-[calc(50%-398px)] xl:-top-[97px]',
+    },
+    {
+      name: 'CodeMate CORA',
+      logo: '/logos/brand/codemate-cora-logo.png',
+      logoClass: 'w-[34px]',
+      heroClass: 'left-[48%] top-[17.5%] sm:left-[70%] sm:top-[19.5%] xl:left-[66.8%] xl:top-[20.5%]',
+      drift: { x: 52, y: 30 },
+      aboutClass: 'right-[2%] -top-[104px] sm:right-[8%] xl:right-auto xl:left-[calc(50%+501px)] xl:-top-[97px]',
+    },
+    {
+      name: 'CodeMate Build',
+      logo: '/logos/brand/codemate-build-logo.png',
+      logoClass: 'w-[24px] scale-[2.1]',
+      heroClass: 'left-[14%] top-[23.5%] sm:left-[40%] sm:top-[16.5%] xl:left-[78.9%] xl:top-[42.6%]',
+      drift: { x: 23, y: 30 },
+      aboutClass: 'left-[14%] -top-[160px] sm:left-[22%] xl:left-[calc(50%+411px)] xl:top-[3px]',
+    },
+    {
+      name: 'CodeMate Work',
+      logo: '/logos/brand/codemate-work-logo.png',
+      logoClass: 'w-[26px]',
+      heroClass: 'left-[6%] top-[79%] sm:left-[10%] sm:top-[79%] xl:left-[11.4%] xl:top-[54.7%]',
+      drift: { x: -20, y: -20 },
+      aboutClass: 'left-[35%] -top-[160px] sm:left-[38%] xl:left-[calc(50%-458px)] xl:-top-[7px]',
+    },
+    {
+      name: 'Cora CLI',
+      logo: '/logos/brand/codemate-cora-logo.png',
+      logoClass: 'w-[34px]',
+      heroClass: 'left-[26%] top-[92%] sm:left-[40%] sm:top-[88%] xl:left-[27.5%] xl:top-[77.3%]',
+      drift: { x: -20, y: 18 },
+      aboutClass: 'right-[35%] -top-[160px] sm:right-[38%] xl:right-auto xl:left-[calc(50%-558px)] xl:top-[123px]',
+    },
+    {
+      name: 'CodeMate Cloud Agent',
+      logo: '/logos/brand/codemate-work-logo.png', // The C0 mark, which Work also uses
+      logoClass: 'w-[26px]',
+      heroClass: 'left-[44%] top-[85.5%] sm:left-[64%] sm:top-[80%] xl:left-[73.1%] xl:top-[66.5%]',
+      drift: { x: -20, y: 0 },
+      aboutClass: 'right-[14%] -top-[160px] sm:right-[22%] xl:right-auto xl:left-[calc(50%+468px)] xl:top-[176px]',
+    },
+  ] satisfies HeroProductChip[],
+};
+
+// One phrase of the About statement with its coloured icon disc
+export interface AboutTopic {
+  text: string;
+  icon: string;
+  discClass: string;
+  iconClass: string; // Icon width as a share of the disc, so both scale together
+  after: string; // Punctuation or joining word that follows the disc
+}
+
+export const ABOUT_DATA = {
+  label: 'About Us',
+  statementLineOne: 'CodeMate works within your',
+  statementLineTwo: 'environment understanding your',
+  topics: [
+    { text: 'Code', icon: '/home/icon-code.svg', discClass: 'bg-[#3b82f6]', iconClass: 'w-[45%]', after: ',' },
+    { text: 'Tools', icon: '/home/icon-tools.svg', discClass: 'bg-[#47ba58]', iconClass: 'w-[44%]', after: ',' },
+    { text: 'Workflows', icon: '/home/icon-workflows.svg', discClass: 'bg-[#c1fd20]', iconClass: 'w-[47%]', after: '&' },
+    { text: 'Organisational Knowledge', icon: '/home/icon-knowledge.svg', discClass: 'bg-[#0088c8]', iconClass: 'w-[50%]', after: '' },
+  ] satisfies AboutTopic[],
+  developers: { value: '1.2L+', label: 'Trusted by developers across the globe and from startups to Fortune 500 companies' },
+  commitment: {
+    label: 'Commitment to measurable',
+    value: '100%',
+    quote: 'Their automation strategy completely reshaped how we work. It’s efficient, intelligent, and seamless.',
+  },
+  adaptability: { label: 'Adaptability', value: '68%', detail: 'Had a positive experience' },
+  countries: { label: 'Countries', value: '20+' },
+};
+
 export interface ToolboxProduct {
   id: string;
   name: string;

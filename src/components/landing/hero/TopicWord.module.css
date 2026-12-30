@@ -1,0 +1,56 @@
+/* One full turn is 2.2s: hold 0.8s, cross-fade 0.3s, hold 0.8s, cross-fade 0.3s */
+.italic,
+.upright,
+.disc {
+  animation-duration: 2.2s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-delay: var(--start-delay);
+  animation-play-state: paused;
+}
+
+.italic {
+  animation-name: show-first;
+}
+
+.upright {
+  opacity: 0;
+  animation-name: show-second;
+}
+
+/* The disc stays right behind the visible word, since the two styles have different widths */
+.disc {
+  transform: translateX(var(--italic-shift));
+  animation-name: follow-word;
+}
+
+/* Runs only while the statement is on screen */
+[data-running='true'] :is(.italic, .upright, .disc) {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .italic,
+  .upright,
+  .disc {
+    animation: none;
+  }
+}
+
+@keyframes show-first {
+  0%, 36.4% { opacity: 1; }
+  50%, 86.4% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes show-second {
+  0%, 36.4% { opacity: 0; }
+  50%, 86.4% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes follow-word {
+  0%, 36.4% { transform: translateX(var(--italic-shift)); }
+  50%, 86.4% { transform: translateX(var(--upright-shift)); }
+  100% { transform: translateX(var(--italic-shift)); }
+}

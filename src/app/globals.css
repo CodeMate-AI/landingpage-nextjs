@@ -240,12 +240,6 @@ body {
   box-shadow: none !important;
 }
 
-@media (min-width: 1400px) and (min-height: 900px) {
-  .xxlHerotext {
-    font-size: 8rem;
-  }
-}
-
 /* Custom Slider Styles */
 .slider::-webkit-slider-thumb {
   appearance: none;
