@@ -1,0 +1,9 @@
+{
+  "client_id": "https://codemate.ai/.well-known/cora-mcp-client.json",
+  "client_name": "Cora",
+  "client_uri": "https://codemate.ai",
+  "redirect_uris": ["http://127.0.0.1:19876/callback"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none"
+}
